@@ -1,0 +1,1482 @@
+{
+  "date": "2026-12-05T19:20:38.377Z",
+  "N": 20,
+  "timeoutMs": 5000,
+  "results": [
+    {
+      "name": "thecatapi-random",
+      "label": "TheCatAPI aléatoire",
+      "metrics": {
+        "appels": 20,
+        "ok": 20,
+        "tauxErreur": "0 %",
+        "msMoyen": 196,
+        "idsUniques": 20,
+        "largeurMoy": 810,
+        "hauteurMoy": 698,
+        "moinsDe500px": "3/20",
+        "dimsInconnues": 0,
+        "formats": "gif:3 png:1 jpg:16",
+        "avecRace": 0,
+        "avecTags": 0,
+        "tagsSuspects": 0
+      },
+      "errors": [],
+      "images": [
+        {
+          "id": "b4i",
+          "url": "https://cdn2.thecatapi.com/images/b4i.gif",
+          "width": 245,
+          "height": 147,
+          "tags": [],
+          "file": "thecatapi-random/00-b4i.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 315,
+          "suspect": []
+        },
+        {
+          "id": "3IWhPRL3a",
+          "url": "https://cdn2.thecatapi.com/images/3IWhPRL3a.jpg",
+          "width": 1176,
+          "height": 1184,
+          "tags": [],
+          "file": "thecatapi-random/01-3IWhPRL3a.png",
+          "format": "png",
+          "dimSource": "api",
+          "ms": 180,
+          "suspect": []
+        },
+        {
+          "id": "MTczOTI2NQ",
+          "url": "https://cdn2.thecatapi.com/images/MTczOTI2NQ.gif",
+          "width": 400,
+          "height": 225,
+          "tags": [],
+          "file": "thecatapi-random/02-MTczOTI2NQ.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 222,
+          "suspect": []
+        },
+        {
+          "id": "7vu",
+          "url": "https://cdn2.thecatapi.com/images/7vu.gif",
+          "width": 500,
+          "height": 375,
+          "tags": [],
+          "file": "thecatapi-random/03-7vu.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 221,
+          "suspect": []
+        },
+        {
+          "id": "ar4",
+          "url": "https://cdn2.thecatapi.com/images/ar4.jpg",
+          "width": 612,
+          "height": 612,
+          "tags": [],
+          "file": "thecatapi-random/04-ar4.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 185,
+          "suspect": []
+        },
+        {
+          "id": "9v3",
+          "url": "https://cdn2.thecatapi.com/images/9v3.jpg",
+          "width": 500,
+          "height": 334,
+          "tags": [],
+          "file": "thecatapi-random/05-9v3.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 164,
+          "suspect": []
+        },
+        {
+          "id": "LHOfWpFZa",
+          "url": "https://cdn2.thecatapi.com/images/LHOfWpFZa.jpg",
+          "width": 1819,
+          "height": 1213,
+          "tags": [],
+          "file": "thecatapi-random/06-LHOfWpFZa.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 195,
+          "suspect": []
+        },
+        {
+          "id": "em",
+          "url": "https://cdn2.thecatapi.com/images/em.jpg",
+          "width": 912,
+          "height": 609,
+          "tags": [],
+          "file": "thecatapi-random/07-em.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 192,
+          "suspect": []
+        },
+        {
+          "id": "a53",
+          "url": "https://cdn2.thecatapi.com/images/a53.jpg",
+          "width": 500,
+          "height": 406,
+          "tags": [],
+          "file": "thecatapi-random/08-a53.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 266,
+          "suspect": []
+        },
+        {
+          "id": "32e",
+          "url": "https://cdn2.thecatapi.com/images/32e.jpg",
+          "width": 500,
+          "height": 357,
+          "tags": [],
+          "file": "thecatapi-random/09-32e.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 159,
+          "suspect": []
+        },
+        {
+          "id": "dgn",
+          "url": "https://cdn2.thecatapi.com/images/dgn.jpg",
+          "width": 800,
+          "height": 609,
+          "tags": [],
+          "file": "thecatapi-random/10-dgn.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 200,
+          "suspect": []
+        },
+        {
+          "id": "55k",
+          "url": "https://cdn2.thecatapi.com/images/55k.jpg",
+          "width": 600,
+          "height": 800,
+          "tags": [],
+          "file": "thecatapi-random/11-55k.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 234,
+          "suspect": []
+        },
+        {
+          "id": "c8o",
+          "url": "https://cdn2.thecatapi.com/images/c8o.jpg",
+          "width": 700,
+          "height": 525,
+          "tags": [],
+          "file": "thecatapi-random/12-c8o.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 162,
+          "suspect": []
+        },
+        {
+          "id": "MTk0NTQxOA",
+          "url": "https://cdn2.thecatapi.com/images/MTk0NTQxOA.jpg",
+          "width": 612,
+          "height": 612,
+          "tags": [],
+          "file": "thecatapi-random/13-MTk0NTQxOA.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 170,
+          "suspect": []
+        },
+        {
+          "id": "9ph",
+          "url": "https://cdn2.thecatapi.com/images/9ph.jpg",
+          "width": 853,
+          "height": 1280,
+          "tags": [],
+          "file": "thecatapi-random/14-9ph.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 181,
+          "suspect": []
+        },
+        {
+          "id": "dh9",
+          "url": "https://cdn2.thecatapi.com/images/dh9.jpg",
+          "width": 500,
+          "height": 667,
+          "tags": [],
+          "file": "thecatapi-random/15-dh9.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 172,
+          "suspect": []
+        },
+        {
+          "id": "bel",
+          "url": "https://cdn2.thecatapi.com/images/bel.jpg",
+          "width": 400,
+          "height": 266,
+          "tags": [],
+          "file": "thecatapi-random/16-bel.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 202,
+          "suspect": []
+        },
+        {
+          "id": "ap8",
+          "url": "https://cdn2.thecatapi.com/images/ap8.jpg",
+          "width": 605,
+          "height": 807,
+          "tags": [],
+          "file": "thecatapi-random/17-ap8.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 171,
+          "suspect": []
+        },
+        {
+          "id": "2f4",
+          "url": "https://cdn2.thecatapi.com/images/2f4.jpg",
+          "width": 500,
+          "height": 333,
+          "tags": [],
+          "file": "thecatapi-random/18-2f4.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 155,
+          "suspect": []
+        },
+        {
+          "id": "d5r",
+          "url": "https://cdn2.thecatapi.com/images/d5r.jpg",
+          "width": 3456,
+          "height": 2592,
+          "tags": [],
+          "file": "thecatapi-random/19-d5r.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 170,
+          "suspect": []
+        }
+      ]
+    },
+    {
+      "name": "thecatapi-gif",
+      "label": "TheCatAPI GIF",
+      "metrics": {
+        "appels": 20,
+        "ok": 20,
+        "tauxErreur": "0 %",
+        "msMoyen": 178,
+        "idsUniques": 19,
+        "largeurMoy": 434,
+        "hauteurMoy": 305,
+        "moinsDe500px": "14/20",
+        "dimsInconnues": 0,
+        "formats": "gif:20",
+        "avecRace": 0,
+        "avecTags": 0,
+        "tagsSuspects": 0
+      },
+      "errors": [],
+      "images": [
+        {
+          "id": "8gk",
+          "url": "https://cdn2.thecatapi.com/images/8gk.gif",
+          "width": 219,
+          "height": 300,
+          "tags": [],
+          "file": "thecatapi-gif/00-8gk.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 327,
+          "suspect": []
+        },
+        {
+          "id": "MTU2NzAyOA",
+          "url": "https://cdn2.thecatapi.com/images/MTU2NzAyOA.gif",
+          "width": 400,
+          "height": 300,
+          "tags": [],
+          "file": "thecatapi-gif/01-MTU2NzAyOA.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 266,
+          "suspect": []
+        },
+        {
+          "id": "abq",
+          "url": "https://cdn2.thecatapi.com/images/abq.gif",
+          "width": 500,
+          "height": 375,
+          "tags": [],
+          "file": "thecatapi-gif/02-abq.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 175,
+          "suspect": []
+        },
+        {
+          "id": "4j2",
+          "url": "https://cdn2.thecatapi.com/images/4j2.gif",
+          "width": 476,
+          "height": 337,
+          "tags": [],
+          "file": "thecatapi-gif/03-4j2.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 235,
+          "suspect": []
+        },
+        {
+          "id": "MTg2MzU2Nw",
+          "url": "https://cdn2.thecatapi.com/images/MTg2MzU2Nw.gif",
+          "width": 492,
+          "height": 261,
+          "tags": [],
+          "file": "thecatapi-gif/04-MTg2MzU2Nw.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 172,
+          "suspect": []
+        },
+        {
+          "id": "ajo",
+          "url": "https://cdn2.thecatapi.com/images/ajo.gif",
+          "width": 300,
+          "height": 289,
+          "tags": [],
+          "file": "thecatapi-gif/05-ajo.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 177,
+          "suspect": []
+        },
+        {
+          "id": "37a",
+          "url": "https://cdn2.thecatapi.com/images/37a.gif",
+          "width": 500,
+          "height": 375,
+          "tags": [],
+          "file": "thecatapi-gif/06-37a.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 181,
+          "suspect": []
+        },
+        {
+          "id": "dbr",
+          "url": "https://cdn2.thecatapi.com/images/dbr.gif",
+          "width": 450,
+          "height": 357,
+          "tags": [],
+          "file": "thecatapi-gif/07-dbr.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 156,
+          "suspect": []
+        },
+        {
+          "id": "efn",
+          "url": "https://cdn2.thecatapi.com/images/efn.gif",
+          "width": 370,
+          "height": 300,
+          "tags": [],
+          "file": "thecatapi-gif/08-efn.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 161,
+          "suspect": []
+        },
+        {
+          "id": "efn",
+          "url": "https://cdn2.thecatapi.com/images/efn.gif",
+          "width": 370,
+          "height": 300,
+          "tags": [],
+          "file": "thecatapi-gif/09-efn.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 150,
+          "suspect": []
+        },
+        {
+          "id": "MTUwNjY0Mg",
+          "url": "https://cdn2.thecatapi.com/images/MTUwNjY0Mg.gif",
+          "width": 1274,
+          "height": 704,
+          "tags": [],
+          "file": "thecatapi-gif/10-MTUwNjY0Mg.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 152,
+          "suspect": []
+        },
+        {
+          "id": "7si",
+          "url": "https://cdn2.thecatapi.com/images/7si.gif",
+          "width": 448,
+          "height": 252,
+          "tags": [],
+          "file": "thecatapi-gif/11-7si.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 177,
+          "suspect": []
+        },
+        {
+          "id": "aut",
+          "url": "https://cdn2.thecatapi.com/images/aut.gif",
+          "width": 499,
+          "height": 261,
+          "tags": [],
+          "file": "thecatapi-gif/12-aut.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 150,
+          "suspect": []
+        },
+        {
+          "id": "MTczOTc0Mg",
+          "url": "https://cdn2.thecatapi.com/images/MTczOTc0Mg.gif",
+          "width": 300,
+          "height": 169,
+          "tags": [],
+          "file": "thecatapi-gif/13-MTczOTc0Mg.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 157,
+          "suspect": []
+        },
+        {
+          "id": "cpj",
+          "url": "https://cdn2.thecatapi.com/images/cpj.gif",
+          "width": 500,
+          "height": 340,
+          "tags": [],
+          "file": "thecatapi-gif/14-cpj.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 145,
+          "suspect": []
+        },
+        {
+          "id": "b5f",
+          "url": "https://cdn2.thecatapi.com/images/b5f.gif",
+          "width": 500,
+          "height": 250,
+          "tags": [],
+          "file": "thecatapi-gif/15-b5f.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 158,
+          "suspect": []
+        },
+        {
+          "id": "cpt",
+          "url": "https://cdn2.thecatapi.com/images/cpt.gif",
+          "width": 190,
+          "height": 355,
+          "tags": [],
+          "file": "thecatapi-gif/16-cpt.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 152,
+          "suspect": []
+        },
+        {
+          "id": "MTc0NjYyOA",
+          "url": "https://cdn2.thecatapi.com/images/MTc0NjYyOA.gif",
+          "width": 500,
+          "height": 251,
+          "tags": [],
+          "file": "thecatapi-gif/17-MTc0NjYyOA.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 146,
+          "suspect": []
+        },
+        {
+          "id": "4g4",
+          "url": "https://cdn2.thecatapi.com/images/4g4.gif",
+          "width": 180,
+          "height": 180,
+          "tags": [],
+          "file": "thecatapi-gif/18-4g4.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 161,
+          "suspect": []
+        },
+        {
+          "id": "80n",
+          "url": "https://cdn2.thecatapi.com/images/80n.gif",
+          "width": 204,
+          "height": 152,
+          "tags": [],
+          "file": "thecatapi-gif/19-80n.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 152,
+          "suspect": []
+        }
+      ]
+    },
+    {
+      "name": "thecatapi-breeds",
+      "label": "TheCatAPI has_breeds=1 (sans clé)",
+      "metrics": {
+        "appels": 20,
+        "ok": 20,
+        "tauxErreur": "0 %",
+        "msMoyen": 189,
+        "idsUniques": 20,
+        "largeurMoy": 644,
+        "hauteurMoy": 551,
+        "moinsDe500px": "6/20",
+        "dimsInconnues": 0,
+        "formats": "gif:4 jpg:14 png:2",
+        "avecRace": 0,
+        "avecTags": 0,
+        "tagsSuspects": 0
+      },
+      "errors": [],
+      "images": [
+        {
+          "id": "19t",
+          "url": "https://cdn2.thecatapi.com/images/19t.gif",
+          "width": 239,
+          "height": 170,
+          "tags": [],
+          "file": "thecatapi-breeds/00-19t.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 326,
+          "suspect": []
+        },
+        {
+          "id": "A5JigBZjG",
+          "url": "https://cdn2.thecatapi.com/images/A5JigBZjG.jpg",
+          "width": 1040,
+          "height": 1300,
+          "tags": [],
+          "file": "thecatapi-breeds/01-A5JigBZjG.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 161,
+          "suspect": []
+        },
+        {
+          "id": "wFQIf01uy",
+          "url": "https://cdn2.thecatapi.com/images/wFQIf01uy.jpg",
+          "width": 1000,
+          "height": 800,
+          "tags": [],
+          "file": "thecatapi-breeds/02-wFQIf01uy.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 302,
+          "suspect": []
+        },
+        {
+          "id": "cja",
+          "url": "https://cdn2.thecatapi.com/images/cja.jpg",
+          "width": 928,
+          "height": 670,
+          "tags": [],
+          "file": "thecatapi-breeds/03-cja.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 280,
+          "suspect": []
+        },
+        {
+          "id": "779",
+          "url": "https://cdn2.thecatapi.com/images/779.jpg",
+          "width": 500,
+          "height": 393,
+          "tags": [],
+          "file": "thecatapi-breeds/04-779.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 166,
+          "suspect": []
+        },
+        {
+          "id": "MTUwMDc5OQ",
+          "url": "https://cdn2.thecatapi.com/images/MTUwMDc5OQ.png",
+          "width": 500,
+          "height": 741,
+          "tags": [],
+          "file": "thecatapi-breeds/05-MTUwMDc5OQ.png",
+          "format": "png",
+          "dimSource": "api",
+          "ms": 179,
+          "suspect": []
+        },
+        {
+          "id": "34j",
+          "url": "https://cdn2.thecatapi.com/images/34j.gif",
+          "width": 245,
+          "height": 138,
+          "tags": [],
+          "file": "thecatapi-breeds/06-34j.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 164,
+          "suspect": []
+        },
+        {
+          "id": "4bp",
+          "url": "https://cdn2.thecatapi.com/images/4bp.gif",
+          "width": 344,
+          "height": 184,
+          "tags": [],
+          "file": "thecatapi-breeds/07-4bp.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 162,
+          "suspect": []
+        },
+        {
+          "id": "7rp",
+          "url": "https://cdn2.thecatapi.com/images/7rp.gif",
+          "width": 300,
+          "height": 225,
+          "tags": [],
+          "file": "thecatapi-breeds/08-7rp.gif",
+          "format": "gif",
+          "dimSource": "api",
+          "ms": 179,
+          "suspect": []
+        },
+        {
+          "id": "6h0",
+          "url": "https://cdn2.thecatapi.com/images/6h0.jpg",
+          "width": 500,
+          "height": 334,
+          "tags": [],
+          "file": "thecatapi-breeds/09-6h0.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 180,
+          "suspect": []
+        },
+        {
+          "id": "bCHc9dHit",
+          "url": "https://cdn2.thecatapi.com/images/bCHc9dHit.jpg",
+          "width": 1280,
+          "height": 853,
+          "tags": [],
+          "file": "thecatapi-breeds/10-bCHc9dHit.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 156,
+          "suspect": []
+        },
+        {
+          "id": "r9PDjW3xP",
+          "url": "https://cdn2.thecatapi.com/images/r9PDjW3xP.jpg",
+          "width": 750,
+          "height": 937,
+          "tags": [],
+          "file": "thecatapi-breeds/11-r9PDjW3xP.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 147,
+          "suspect": []
+        },
+        {
+          "id": "9vp",
+          "url": "https://cdn2.thecatapi.com/images/9vp.jpg",
+          "width": 400,
+          "height": 267,
+          "tags": [],
+          "file": "thecatapi-breeds/12-9vp.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 157,
+          "suspect": []
+        },
+        {
+          "id": "av8",
+          "url": "https://cdn2.thecatapi.com/images/av8.jpg",
+          "width": 400,
+          "height": 600,
+          "tags": [],
+          "file": "thecatapi-breeds/13-av8.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 148,
+          "suspect": []
+        },
+        {
+          "id": "6ta",
+          "url": "https://cdn2.thecatapi.com/images/6ta.jpg",
+          "width": 540,
+          "height": 720,
+          "tags": [],
+          "file": "thecatapi-breeds/14-6ta.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 176,
+          "suspect": []
+        },
+        {
+          "id": "dsu",
+          "url": "https://cdn2.thecatapi.com/images/dsu.jpg",
+          "width": 1024,
+          "height": 768,
+          "tags": [],
+          "file": "thecatapi-breeds/15-dsu.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 174,
+          "suspect": []
+        },
+        {
+          "id": "MTgzOTAwMg",
+          "url": "https://cdn2.thecatapi.com/images/MTgzOTAwMg.jpg",
+          "width": 500,
+          "height": 338,
+          "tags": [],
+          "file": "thecatapi-breeds/16-MTgzOTAwMg.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 174,
+          "suspect": []
+        },
+        {
+          "id": "col",
+          "url": "https://cdn2.thecatapi.com/images/col.jpg",
+          "width": 720,
+          "height": 521,
+          "tags": [],
+          "file": "thecatapi-breeds/17-col.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 165,
+          "suspect": []
+        },
+        {
+          "id": "c3r",
+          "url": "https://cdn2.thecatapi.com/images/c3r.png",
+          "width": 1024,
+          "height": 640,
+          "tags": [],
+          "file": "thecatapi-breeds/18-c3r.png",
+          "format": "png",
+          "dimSource": "api",
+          "ms": 244,
+          "suspect": []
+        },
+        {
+          "id": "6uf",
+          "url": "https://cdn2.thecatapi.com/images/6uf.jpg",
+          "width": 640,
+          "height": 428,
+          "tags": [],
+          "file": "thecatapi-breeds/19-6uf.jpg",
+          "format": "jpg",
+          "dimSource": "api",
+          "ms": 142,
+          "suspect": []
+        }
+      ]
+    },
+    {
+      "name": "cataas-random",
+      "label": "CATAAS aléatoire",
+      "metrics": {
+        "appels": 20,
+        "ok": 20,
+        "tauxErreur": "0 %",
+        "msMoyen": 65,
+        "idsUniques": 19,
+        "largeurMoy": 842,
+        "hauteurMoy": 834,
+        "moinsDe500px": "3/20",
+        "dimsInconnues": 0,
+        "formats": "jpg:18 png:2",
+        "avecRace": 0,
+        "avecTags": 15,
+        "tagsSuspects": 1
+      },
+      "errors": [],
+      "images": [
+        {
+          "id": "ivriXZDf9c3wVJ5v",
+          "url": "https://cataas.com/cat/ivriXZDf9c3wVJ5v?position=center",
+          "tags": [
+            "sleepy",
+            "mad",
+            "cute",
+            "small"
+          ],
+          "width": 800,
+          "height": 796,
+          "file": "cataas-random/00-ivriXZDf9c3wVJ5v.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 200,
+          "suspect": []
+        },
+        {
+          "id": "WZ2Kuw6OnChDm54g",
+          "url": "https://cataas.com/cat/WZ2Kuw6OnChDm54g?position=center",
+          "tags": [
+            "котенок",
+            "кушает"
+          ],
+          "width": 960,
+          "height": 1280,
+          "file": "cataas-random/01-WZ2Kuw6OnChDm54g.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 202,
+          "suspect": []
+        },
+        {
+          "id": "NuiseZrxD2yP5sst",
+          "url": "https://cataas.com/cat/NuiseZrxD2yP5sst?position=center",
+          "tags": [
+            "white",
+            "grey",
+            "sleep"
+          ],
+          "width": 1280,
+          "height": 960,
+          "file": "cataas-random/02-NuiseZrxD2yP5sst.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 36,
+          "suspect": []
+        },
+        {
+          "id": "CKsr4gGqE1mvz2ru",
+          "url": "https://cataas.com/cat/CKsr4gGqE1mvz2ru?position=center",
+          "tags": [
+            "tabby",
+            "walking"
+          ],
+          "width": 720,
+          "height": 1280,
+          "file": "cataas-random/03-CKsr4gGqE1mvz2ru.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 59,
+          "suspect": []
+        },
+        {
+          "id": "cCJzyTTdiFMyIyHG",
+          "url": "https://cataas.com/cat/cCJzyTTdiFMyIyHG?position=center",
+          "tags": [
+            "kitler"
+          ],
+          "width": 452,
+          "height": 600,
+          "file": "cataas-random/04-cCJzyTTdiFMyIyHG.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 111,
+          "suspect": []
+        },
+        {
+          "id": "A8yVqFodJgyEVo2Q",
+          "url": "https://cataas.com/cat/A8yVqFodJgyEVo2Q?position=center",
+          "tags": [
+            "tabby"
+          ],
+          "width": 964,
+          "height": 1280,
+          "file": "cataas-random/05-A8yVqFodJgyEVo2Q.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 33,
+          "suspect": []
+        },
+        {
+          "id": "IkxUBP7SOvRV3h9N",
+          "url": "https://cataas.com/cat/IkxUBP7SOvRV3h9N?position=center",
+          "tags": [
+            "cute",
+            "gray",
+            "big"
+          ],
+          "width": 1280,
+          "height": 576,
+          "file": "cataas-random/06-IkxUBP7SOvRV3h9N.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 45,
+          "suspect": []
+        },
+        {
+          "id": "iDCn06LVHxkE06aR",
+          "url": "https://cataas.com/cat/iDCn06LVHxkE06aR?position=center",
+          "tags": [],
+          "width": 450,
+          "height": 600,
+          "file": "cataas-random/07-iDCn06LVHxkE06aR.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 62,
+          "suspect": []
+        },
+        {
+          "id": "LnG5VS8BYPqEqrzH",
+          "url": "https://cataas.com/cat/LnG5VS8BYPqEqrzH?position=center",
+          "tags": [],
+          "width": 800,
+          "height": 533,
+          "file": "cataas-random/08-LnG5VS8BYPqEqrzH.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 60,
+          "suspect": []
+        },
+        {
+          "id": "qhtOdOkb1jqlUEAb",
+          "url": "https://cataas.com/cat/qhtOdOkb1jqlUEAb?position=center",
+          "tags": [
+            "siam"
+          ],
+          "width": 960,
+          "height": 1280,
+          "file": "cataas-random/09-qhtOdOkb1jqlUEAb.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 65,
+          "suspect": []
+        },
+        {
+          "id": "14122bfb-a54d-40a4-89dc-fa1c4fab18cf",
+          "url": "https://cataas.com/cat/14122bfb-a54d-40a4-89dc-fa1c4fab18cf?position=center",
+          "tags": [
+            "black",
+            "book",
+            "half-life",
+            "funny"
+          ],
+          "width": 640,
+          "height": 853,
+          "file": "cataas-random/10-14122bfb-a54d-40a4-89dc-fa1c4fab18cf.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 42,
+          "suspect": []
+        },
+        {
+          "id": "NwshqL59yr8ZVVLu",
+          "url": "https://cataas.com/cat/NwshqL59yr8ZVVLu?position=center",
+          "tags": [
+            "fun",
+            "big-eyes",
+            "ho-wait",
+            "shit"
+          ],
+          "width": 800,
+          "height": 450,
+          "file": "cataas-random/11-NwshqL59yr8ZVVLu.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 42,
+          "suspect": [
+            "shit"
+          ]
+        },
+        {
+          "id": "dt4iEEr7hGODX70T",
+          "url": "https://cataas.com/cat/dt4iEEr7hGODX70T?position=center",
+          "tags": [],
+          "width": 600,
+          "height": 600,
+          "file": "cataas-random/12-dt4iEEr7hGODX70T.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 55,
+          "suspect": []
+        },
+        {
+          "id": "mfH0HskUt8L0VuXQ",
+          "url": "https://cataas.com/cat/mfH0HskUt8L0VuXQ?position=center",
+          "tags": [
+            "tortie",
+            "kitten"
+          ],
+          "width": 594,
+          "height": 542,
+          "file": "cataas-random/13-mfH0HskUt8L0VuXQ.png",
+          "format": "png",
+          "dimSource": "fichier",
+          "ms": 30,
+          "suspect": []
+        },
+        {
+          "id": "WZ2Kuw6OnChDm54g",
+          "url": "https://cataas.com/cat/WZ2Kuw6OnChDm54g?position=center",
+          "tags": [
+            "котенок",
+            "кушает"
+          ],
+          "width": 960,
+          "height": 1280,
+          "file": "cataas-random/14-WZ2Kuw6OnChDm54g.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 45,
+          "suspect": []
+        },
+        {
+          "id": "il5vtFjNNUkPW4IM",
+          "url": "https://cataas.com/cat/il5vtFjNNUkPW4IM?position=center",
+          "tags": [],
+          "width": 450,
+          "height": 600,
+          "file": "cataas-random/15-il5vtFjNNUkPW4IM.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 31,
+          "suspect": []
+        },
+        {
+          "id": "HQWgYxacjGTudgha",
+          "url": "https://cataas.com/cat/HQWgYxacjGTudgha?position=center",
+          "tags": [
+            "silly"
+          ],
+          "width": 960,
+          "height": 1280,
+          "file": "cataas-random/16-HQWgYxacjGTudgha.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 46,
+          "suspect": []
+        },
+        {
+          "id": "JxHrMYU6zdY5r26l",
+          "url": "https://cataas.com/cat/JxHrMYU6zdY5r26l?position=center",
+          "tags": [
+            "baby",
+            "cat",
+            "cute",
+            "blue",
+            "background"
+          ],
+          "width": 1280,
+          "height": 577,
+          "file": "cataas-random/17-JxHrMYU6zdY5r26l.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 39,
+          "suspect": []
+        },
+        {
+          "id": "81rZ4QCrjhjQ7HJ1",
+          "url": "https://cataas.com/cat/81rZ4QCrjhjQ7HJ1?position=center",
+          "tags": [],
+          "width": 600,
+          "height": 600,
+          "file": "cataas-random/18-81rZ4QCrjhjQ7HJ1.png",
+          "format": "png",
+          "dimSource": "fichier",
+          "ms": 54,
+          "suspect": []
+        },
+        {
+          "id": "BbXEl9TskqkOjzyr",
+          "url": "https://cataas.com/cat/BbXEl9TskqkOjzyr?position=center",
+          "tags": [
+            "cute",
+            "cool",
+            "black"
+          ],
+          "width": 1280,
+          "height": 720,
+          "file": "cataas-random/19-BbXEl9TskqkOjzyr.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 35,
+          "suspect": []
+        }
+      ]
+    },
+    {
+      "name": "cataas-cute",
+      "label": "CATAAS tag « cute »",
+      "metrics": {
+        "appels": 20,
+        "ok": 20,
+        "tauxErreur": "0 %",
+        "msMoyen": 58,
+        "idsUniques": 20,
+        "largeurMoy": 903,
+        "hauteurMoy": 1005,
+        "moinsDe500px": "4/20",
+        "dimsInconnues": 0,
+        "formats": "jpg:16 gif:2 png:2",
+        "avecRace": 0,
+        "avecTags": 20,
+        "tagsSuspects": 1
+      },
+      "errors": [],
+      "images": [
+        {
+          "id": "AbMMkQsEekdV6dM6",
+          "url": "https://cataas.com/cat/AbMMkQsEekdV6dM6?position=center",
+          "tags": [
+            "sink",
+            "cute",
+            "sleepy"
+          ],
+          "width": 960,
+          "height": 1280,
+          "file": "cataas-cute/00-AbMMkQsEekdV6dM6.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 204,
+          "suspect": []
+        },
+        {
+          "id": "84631199-3d2a-4aa9-bb2f-2e98c4dda4f6",
+          "url": "https://cataas.com/cat/84631199-3d2a-4aa9-bb2f-2e98c4dda4f6?position=center",
+          "tags": [
+            "tortie",
+            "tortoiseshell",
+            "tortoiseshell cat",
+            "laying down",
+            "laying-down",
+            "cute"
+          ],
+          "width": 1280,
+          "height": 960,
+          "file": "cataas-cute/01-84631199-3d2a-4aa9-bb2f-2e98c4dda4f6.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 48,
+          "suspect": []
+        },
+        {
+          "id": "0Q2ZmTHQ0vC6NsHa",
+          "url": "https://cataas.com/cat/0Q2ZmTHQ0vC6NsHa?position=center",
+          "tags": [
+            "calico",
+            "cute"
+          ],
+          "width": 960,
+          "height": 1280,
+          "file": "cataas-cute/02-0Q2ZmTHQ0vC6NsHa.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 51,
+          "suspect": []
+        },
+        {
+          "id": "wTWQCpPkS2DEkgFP",
+          "url": "https://cataas.com/cat/wTWQCpPkS2DEkgFP?position=center",
+          "tags": [
+            "cute",
+            "white"
+          ],
+          "width": 1280,
+          "height": 960,
+          "file": "cataas-cute/03-wTWQCpPkS2DEkgFP.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 40,
+          "suspect": []
+        },
+        {
+          "id": "UXhmX9yyKTiv9pGo",
+          "url": "https://cataas.com/cat/UXhmX9yyKTiv9pGo?position=center",
+          "tags": [
+            "cute",
+            "gray",
+            "acq"
+          ],
+          "width": 1280,
+          "height": 960,
+          "file": "cataas-cute/04-UXhmX9yyKTiv9pGo.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 77,
+          "suspect": []
+        },
+        {
+          "id": "PYnUWOIYNVvwWoSh",
+          "url": "https://cataas.com/cat/PYnUWOIYNVvwWoSh?position=center",
+          "tags": [
+            "binky",
+            "cute",
+            "bath",
+            "baby"
+          ],
+          "width": 960,
+          "height": 1280,
+          "file": "cataas-cute/05-PYnUWOIYNVvwWoSh.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 107,
+          "suspect": []
+        },
+        {
+          "id": "2tKejk7oauPg3Yt4",
+          "url": "https://cataas.com/cat/2tKejk7oauPg3Yt4?position=center",
+          "tags": [
+            "hug",
+            "cute",
+            "black",
+            "white",
+            "gif"
+          ],
+          "width": 480,
+          "height": 480,
+          "file": "cataas-cute/06-2tKejk7oauPg3Yt4.gif",
+          "format": "gif",
+          "dimSource": "fichier",
+          "ms": 154,
+          "suspect": []
+        },
+        {
+          "id": "X6NUrqCALsctbvVn",
+          "url": "https://cataas.com/cat/X6NUrqCALsctbvVn?position=center",
+          "tags": [
+            "white",
+            "festive",
+            "angry",
+            "cute",
+            "mad",
+            "sweet",
+            "green"
+          ],
+          "width": 1214,
+          "height": 1280,
+          "file": "cataas-cute/07-X6NUrqCALsctbvVn.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 34,
+          "suspect": [
+            "angry"
+          ]
+        },
+        {
+          "id": "pz6wGSxj75mWihSD",
+          "url": "https://cataas.com/cat/pz6wGSxj75mWihSD?position=center",
+          "tags": [
+            "cute",
+            "gray"
+          ],
+          "width": 960,
+          "height": 1280,
+          "file": "cataas-cute/08-pz6wGSxj75mWihSD.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 29,
+          "suspect": []
+        },
+        {
+          "id": "oX4iQvKwcpjkqaha",
+          "url": "https://cataas.com/cat/oX4iQvKwcpjkqaha?position=center",
+          "tags": [
+            "gray",
+            "cute",
+            "fat"
+          ],
+          "width": 960,
+          "height": 1280,
+          "file": "cataas-cute/09-oX4iQvKwcpjkqaha.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 62,
+          "suspect": []
+        },
+        {
+          "id": "d22nbZLpI66uSkK1",
+          "url": "https://cataas.com/cat/d22nbZLpI66uSkK1?position=center",
+          "tags": [
+            "cute",
+            "silly",
+            "fat"
+          ],
+          "width": 960,
+          "height": 1280,
+          "file": "cataas-cute/10-d22nbZLpI66uSkK1.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 38,
+          "suspect": []
+        },
+        {
+          "id": "EAkzcimxVLTHeclg",
+          "url": "https://cataas.com/cat/EAkzcimxVLTHeclg?position=center",
+          "tags": [
+            "cute",
+            "white",
+            "oden",
+            "ganmo"
+          ],
+          "width": 960,
+          "height": 1280,
+          "file": "cataas-cute/11-EAkzcimxVLTHeclg.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 29,
+          "suspect": []
+        },
+        {
+          "id": "Frkhb7oqCjaVJaM1",
+          "url": "https://cataas.com/cat/Frkhb7oqCjaVJaM1?position=center",
+          "tags": [
+            "cute",
+            "breast",
+            "feeding",
+            "orange",
+            "black"
+          ],
+          "width": 810,
+          "height": 1080,
+          "file": "cataas-cute/12-Frkhb7oqCjaVJaM1.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 40,
+          "suspect": []
+        },
+        {
+          "id": "fjFxydSuNJTKF4Uv",
+          "url": "https://cataas.com/cat/fjFxydSuNJTKF4Uv?position=center",
+          "tags": [
+            "cute",
+            "kitten"
+          ],
+          "width": 495,
+          "height": 600,
+          "file": "cataas-cute/13-fjFxydSuNJTKF4Uv.png",
+          "format": "png",
+          "dimSource": "fichier",
+          "ms": 37,
+          "suspect": []
+        },
+        {
+          "id": "q1RdD7FV8ZpKDPjH",
+          "url": "https://cataas.com/cat/q1RdD7FV8ZpKDPjH?position=center",
+          "tags": [
+            "cute"
+          ],
+          "width": 450,
+          "height": 600,
+          "file": "cataas-cute/14-q1RdD7FV8ZpKDPjH.png",
+          "format": "png",
+          "dimSource": "fichier",
+          "ms": 46,
+          "suspect": []
+        },
+        {
+          "id": "EusWuzbk4jsdEflo",
+          "url": "https://cataas.com/cat/EusWuzbk4jsdEflo?position=center",
+          "tags": [
+            "cute",
+            "sleepy",
+            "sleeping",
+            "tabby"
+          ],
+          "width": 1280,
+          "height": 960,
+          "file": "cataas-cute/15-EusWuzbk4jsdEflo.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 31,
+          "suspect": []
+        },
+        {
+          "id": "IfH8OJ8cHsS72UfK",
+          "url": "https://cataas.com/cat/IfH8OJ8cHsS72UfK?position=center",
+          "tags": [
+            "tabby",
+            "dark brown",
+            "brown",
+            "loving",
+            "white spots",
+            "green eyes",
+            "cute",
+            "white muzzle"
+          ],
+          "width": 960,
+          "height": 1280,
+          "file": "cataas-cute/16-IfH8OJ8cHsS72UfK.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 26,
+          "suspect": []
+        },
+        {
+          "id": "ZbYD9GHsSrzb5Pe5",
+          "url": "https://cataas.com/cat/ZbYD9GHsSrzb5Pe5?position=center",
+          "tags": [
+            "cute",
+            "orange",
+            "cream",
+            "adult",
+            "sleep",
+            "blanket",
+            "tucked in"
+          ],
+          "width": 960,
+          "height": 1280,
+          "file": "cataas-cute/17-ZbYD9GHsSrzb5Pe5.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 47,
+          "suspect": []
+        },
+        {
+          "id": "TmS6tUEzcEKjfqDb",
+          "url": "https://cataas.com/cat/TmS6tUEzcEKjfqDb?position=center",
+          "tags": [
+            "cute",
+            "gif"
+          ],
+          "width": 248,
+          "height": 400,
+          "file": "cataas-cute/18-TmS6tUEzcEKjfqDb.gif",
+          "format": "gif",
+          "dimSource": "fichier",
+          "ms": 33,
+          "suspect": []
+        },
+        {
+          "id": "gTeALSLhKaJnQWgF",
+          "url": "https://cataas.com/cat/gTeALSLhKaJnQWgF?position=center",
+          "tags": [
+            "cute"
+          ],
+          "width": 600,
+          "height": 300,
+          "file": "cataas-cute/19-gTeALSLhKaJnQWgF.jpg",
+          "format": "jpg",
+          "dimSource": "fichier",
+          "ms": 35,
+          "suspect": []
+        }
+      ]
+    }
+  ],
+  "meowfacts": {
+    "appels": 5,
+    "ok": 5,
+    "msMoyen": 346,
+    "uniques": 4,
+    "errors": [],
+    "facts": [
+      "Les chats peuvent attraper le ténia (ver solitaire) en croquant une souris. Si votre chat en attrape une, il est préférable de lui prendre avant qu'il ne la mange.",
+      "Le chocolat pour patisserie est le plus dangereux pour votre chat.",
+      "Le chocolat pour patisserie est le plus dangereux pour votre chat.",
+      "Un chat peut sprinter à une vitesse proche des 50 km/h.",
+      "Les personnes allergiques aux chats sont sensibles à sa salive et son sebum. Si un chat est baigné régulièrement, cela sera bien plus tolérable pour ces personnes."
+    ]
+  }
+}
