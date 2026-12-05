@@ -1,4 +1,5 @@
 import { sendAnimation, sendCode, sendPhoto } from "./telegram.ts";
+import { upscaleGif } from "./upscale.ts";
 
 // Ex. « 🐱 Le chat du jour, sam. 5 déc., 21:10 » (heure de Paris)
 const stamp = (): string =>
@@ -14,12 +15,27 @@ const stamp = (): string =>
 // Décision du bench (docs/bench.md) : TheCatAPI, 1 photo filtrée par race + 2 GIF sans filtre
 const BREED_IDS = ["ragd", "birm", "bsho", "bslo", "sfol"];
 const GIF_COUNT = 2;
+// Médiane TheCatAPI ≈ 430 px de large, max 640 : on pioche parmi les plus larges
+const GIF_POOL = 100;
+const GIF_MIN_WIDTH = 480;
 
 interface CatApiImage {
   id: string;
   url: string;
+  width?: number;
   breeds?: { name: string }[];
 }
+
+const pickLargeGifs = (gifs: CatApiImage[]): CatApiImage[] => {
+  const shuffled = [...gifs].sort(() => Math.random() - 0.5);
+  const large = shuffled.filter((g) => (g.width ?? 0) >= GIF_MIN_WIDTH);
+  if (large.length >= GIF_COUNT) return large.slice(0, GIF_COUNT);
+  // Pas assez de grands GIF : on complète avec les plus larges restants
+  const rest = shuffled
+    .filter((g) => !large.includes(g))
+    .sort((a, b) => (b.width ?? 0) - (a.width ?? 0));
+  return [...large, ...rest].slice(0, GIF_COUNT);
+};
 
 interface CatMedia {
   buffer: Buffer;
@@ -70,12 +86,12 @@ export const fetchPost = async (): Promise<{
 }> => {
   const [photos, gifs] = await Promise.all([
     searchCats(`breed_ids=${BREED_IDS.join(",")}&mime_types=jpg,png&limit=1`),
-    searchCats(`mime_types=gif&limit=${GIF_COUNT}`),
+    searchCats(`mime_types=gif&limit=${GIF_POOL}`),
   ]);
   // ponytail: pas encore d'historique, un doublon reste possible (phase 2 : data/history.json)
   return {
     photo: await download(photos[0]),
-    gifs: await Promise.all(gifs.slice(0, GIF_COUNT).map(download)),
+    gifs: await Promise.all(pickLargeGifs(gifs).map(download)),
   };
 };
 
@@ -89,7 +105,9 @@ export const sendPost = async (): Promise<string> => {
     photo.mimeType,
     photo.breed && `🐾 ${photo.breed}`,
   );
-  for (const gif of gifs)
-    await sendAnimation(gif.buffer, gif.filename, gif.mimeType);
+  for (const gif of gifs) {
+    const media = await upscaleGif(gif);
+    await sendAnimation(media.buffer, media.filename, media.mimeType);
+  }
   return `${photo.filename} (${photo.breed ?? "race inconnue"}) + ${gifs.map((g) => g.filename).join(", ")}`;
 };
