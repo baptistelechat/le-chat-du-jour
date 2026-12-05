@@ -6,11 +6,11 @@ Projet perso : chaque matin, un bot Telegram envoie des photos et GIF de chat à
 
 - **Langage** : TypeScript strict (modules ES, fonctions fléchées)
 - **Runtime / Package manager** : Node.js ≥ 20.6 + pnpm, exécution via `tsx`
-- **Déploiement** : Raspberry Pi avec PM2 _(à venir)_
+- **Déploiement** : Raspberry Pi (`~/Documents/le-chat-du-jour`), PM2 via `ecosystem.config.cjs` ; mise à jour : `git pull` puis `pm2 restart le-chat-du-jour`
 
 ### Architecture
 
-`src/post.ts` (TheCatAPI : 1 photo filtrée par race + 2 GIF, puis envoi), `src/telegram.ts` (Bot API : photo, GIF, texte), `src/send-once.ts` (envoi manuel : `pnpm send-once`), `src/bot.ts` (écoute la commande `/chat` dans Telegram : `pnpm bot`), `src/get-chat-id.ts` (récupère le `chat_id`), `src/bench.ts` + `bench/` (banc d'essai des API d'images, résultats dans `docs/bench.md`).
+`src/post.ts` (TheCatAPI : 1 photo filtrée par race + 2 GIF, puis envoi), `src/telegram.ts` (Bot API : photo, GIF, texte), `src/send-once.ts` (envoi manuel : `pnpm send-once`), `src/bot.ts` (process continu : commande `/chat` + envoi quotidien à `POST_TIME`, 08:00 par défaut : `pnpm bot`), `src/schedule.ts` (planification quotidienne native, sans dépendance), `src/upscale.ts` (agrandit les GIF en MP4 960 px via ffmpeg, repli sur le GIF d'origine), `src/get-chat-id.ts` (récupère le `chat_id`), `src/bench.ts` + `bench/` (banc d'essai des API d'images, résultats dans `docs/bench.md`).
 
 ### Conventions importantes
 
