@@ -1,5 +1,6 @@
 // Bot à l'écoute : envoie /chat dans Telegram pour recevoir 1 photo + 2 GIF. Lancement : pnpm bot
 import { sendPost } from "./post.ts";
+import { scheduleDaily } from "./schedule.ts";
 import { callTelegram, env, sendText } from "./telegram.ts";
 
 interface Update {
@@ -8,19 +9,24 @@ interface Update {
 }
 
 const CHAT_ID = env("TELEGRAM_CHAT_ID");
+const POST_TIME = process.env.POST_TIME ?? "08:00";
+
+const runPost = async (origin: string): Promise<void> => {
+  try {
+    console.log(`✅ ${origin} → ${await sendPost()}`);
+  } catch (e) {
+    const reason = e instanceof Error ? e.message : String(e);
+    console.error(`❌ ${origin} : ${reason}`);
+    await sendText(`😿 Échec de l'envoi : ${reason}`).catch(() => {});
+  }
+};
 
 const handle = async (update: Update): Promise<void> => {
   const msg = update.message;
   // Seul le chat de Baptiste peut déclencher un envoi
   if (!msg || String(msg.chat.id) !== CHAT_ID) return;
   if (!msg.text?.startsWith("/chat")) return;
-  try {
-    console.log(`✅ /chat → ${await sendPost()}`);
-  } catch (e) {
-    const reason = e instanceof Error ? e.message : String(e);
-    console.error(`❌ /chat : ${reason}`);
-    await sendText(`😿 Échec de l'envoi : ${reason}`).catch(() => {});
-  }
+  await runPost("/chat");
 };
 
 await callTelegram("setMyCommands", {
@@ -31,6 +37,7 @@ await callTelegram("setMyCommands", {
 const [last] = await callTelegram<Update[]>("getUpdates", { offset: -1 });
 let offset = last ? last.update_id + 1 : 0;
 console.log("🐱 Bot prêt : envoie /chat dans Telegram (Ctrl+C pour arrêter)");
+scheduleDaily(POST_TIME, () => runPost(`envoi auto ${POST_TIME}`));
 
 for (;;) {
   try {
