@@ -3,7 +3,7 @@ module.exports = {
   apps: [
     {
       name: "le-chat-du-jour",
-      script: "node_modules/.bin/tsx",
+      script: "node_modules/tsx/dist/cli.mjs",
       args: "--env-file=.env src/bot.ts",
       env: { TZ: "Europe/Paris" },
       restart_delay: 10000,
