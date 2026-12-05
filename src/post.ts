@@ -98,13 +98,9 @@ export const fetchPost = async (): Promise<{
 export const sendPost = async (): Promise<string> => {
   const { photo, gifs } = await fetchPost();
   // Après le téléchargement : si une source plante, on n'envoie pas un en-tête orphelin
-  await sendCode(stamp());
-  await sendPhoto(
-    photo.buffer,
-    photo.filename,
-    photo.mimeType,
-    photo.breed && `🐾 ${photo.breed}`,
-  );
+  // La race va dans le titre (format code, copié en un appui) : la légende ne suit pas le partage
+  await sendCode(photo.breed ? `${stamp()}\n🐾 ${photo.breed}` : stamp());
+  await sendPhoto(photo.buffer, photo.filename, photo.mimeType);
   for (const gif of gifs) {
     const media = await upscaleGif(gif);
     await sendAnimation(media.buffer, media.filename, media.mimeType);
