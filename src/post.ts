@@ -1,19 +1,20 @@
 import { sendAnimation, sendCode, sendPhoto } from "./telegram.ts";
 import { upscaleGif } from "./upscale.ts";
 
-// Ex. « 🐱 Le chat du jour, sam. 5 déc., 21:10 » (heure de Paris)
-const stamp = (): string =>
-  `🐱 Le chat du jour, ${new Intl.DateTimeFormat("fr-FR", {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: "Europe/Paris",
-  }).format(new Date())}`;
-
 // Décision du bench (docs/bench.md) : TheCatAPI, 1 photo filtrée par race + 2 GIF sans filtre
-const BREED_IDS = ["ragd", "birm", "bsho", "bslo", "sfol"];
+// Clé : id TheCatAPI, valeur : nom français affiché dans le titre
+const BREEDS_FR: Record<string, string> = {
+  ragd: "Ragdoll",
+  birm: "Sacré de Birmanie",
+  bsho: "British Shorthair",
+  bslo: "British Longhair",
+  sfol: "Scottish Fold",
+};
+const BREED_IDS = Object.keys(BREEDS_FR);
+
+// Ex. « 🐱 Le chat du jour (🐾 Sacré de Birmanie) »
+const title = (breed?: string): string =>
+  breed ? `🐱 Le chat du jour (🐾 ${breed})` : "🐱 Le chat du jour";
 const GIF_COUNT = 2;
 // Médiane TheCatAPI ≈ 430 px de large, max 640 : on pioche parmi les plus larges
 const GIF_POOL = 100;
@@ -23,7 +24,7 @@ interface CatApiImage {
   id: string;
   url: string;
   width?: number;
-  breeds?: { name: string }[];
+  breeds?: { id: string; name: string }[];
 }
 
 const pickLargeGifs = (gifs: CatApiImage[]): CatApiImage[] => {
@@ -76,7 +77,9 @@ const download = async (image: CatApiImage): Promise<CatMedia> => {
     buffer,
     filename: image.url.split("/").pop() ?? `${image.id}`,
     mimeType,
-    breed: image.breeds?.[0]?.name,
+    breed:
+      image.breeds?.[0] &&
+      (BREEDS_FR[image.breeds[0].id] ?? image.breeds[0].name),
   };
 };
 
@@ -99,7 +102,7 @@ export const sendPost = async (): Promise<string> => {
   const { photo, gifs } = await fetchPost();
   // Après le téléchargement : si une source plante, on n'envoie pas un en-tête orphelin
   // La race va dans le titre (format code, copié en un appui) : la légende ne suit pas le partage
-  await sendCode(photo.breed ? `${stamp()}\n🐾 ${photo.breed}` : stamp());
+  await sendCode(title(photo.breed));
   await sendPhoto(photo.buffer, photo.filename, photo.mimeType);
   for (const gif of gifs) {
     const media = await upscaleGif(gif);
