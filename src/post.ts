@@ -12,9 +12,16 @@ const BREEDS_FR: Record<string, string> = {
 };
 const BREED_IDS = Object.keys(BREEDS_FR);
 
-// Ex. « 🐱 Le chat du jour (🐾 Sacré de Birmanie) »
+// Ex. « 🐱 Le chat du jour, sam. 5 déc. (🐾 Scottish Fold) » (date de Paris)
+const today = (): string =>
+  new Intl.DateTimeFormat("fr-FR", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    timeZone: "Europe/Paris",
+  }).format(new Date());
 const title = (breed?: string): string =>
-  breed ? `🐱 Le chat du jour (🐾 ${breed})` : "🐱 Le chat du jour";
+  `🐱 Le chat du jour, ${today()}${breed ? ` (🐾 ${breed})` : ""}`;
 const GIF_COUNT = 2;
 // Médiane TheCatAPI ≈ 430 px de large, max 640 : on pioche parmi les plus larges
 const GIF_POOL = 100;

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Logo itération 2 — Le chat du jour</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: #07070e;
+        color: #e8e4d8;
+        font-family: "IBM Plex Sans", sans-serif;
+        padding: 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+      .subtitle {
+        font-size: 0.85rem;
+        color: #6b7280;
+        margin-bottom: 1.25rem;
+      }
+      .palette {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 2.5rem;
+        flex-wrap: wrap;
+      }
+      .swatch {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .swatch-label {
+        font-size: 0.65rem;
+        color: #6b7280;
+        text-align: center;
+        margin-top: 2px;
+        font-family: "IBM Plex Mono", monospace;
+      }
+      .group {
+        margin-bottom: 2.5rem;
+      }
+      .group-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #6b7280;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+        border-left: 3px solid #3d6acc;
+        padding-left: 0.75rem;
+      }
+      .group-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1rem;
+      }
+      .card {
+        background: #111827;
+        border-radius: 12px;
+        padding: 1.25rem;
+        border: 1px solid #1f2937;
+      }
+      .card-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.7rem;
+        color: #6b7280;
+        margin-bottom: 0.5rem;
+        letter-spacing: 0.08em;
+      }
+      .card-title {
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 0.2rem;
+      }
+      .card-desc {
+        font-size: 0.75rem;
+        color: #9ca3af;
+        margin-bottom: 0.875rem;
+        line-height: 1.4;
+      }
+      .preview-main {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 0.75rem;
+      }
+      .preview-strip {
+        display: flex;
+        align-items: flex-end;
+        gap: 0.5rem;
+      }
+      .footer-note {
+        margin-top: 2rem;
+        padding: 1rem 1.25rem;
+        background: #111827;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        color: #9ca3af;
+        border-left: 3px solid #3d6acc;
+        line-height: 1.6;
+      }
+      @media (max-width: 1100px) {
+        .group-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 700px) {
+        .group-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Le chat du jour — Logo, itération 2</h1>
+      <p class="subtitle">Base : fond Jour (C) + tracé prune du fond de A · icône PawPrint · 15 propositions en dégradé</p>
+      <div class="palette"><div><div class="swatch" style="background:#f4e7d7"></div><div class="swatch-label">sable</div></div><div><div class="swatch" style="background:#3b2a5c"></div><div class="swatch-label">prune</div></div><div><div class="swatch" style="background:#2a1d45"></div><div class="swatch-label">nuit</div></div><div><div class="swatch" style="background:#b8472a"></div><div class="swatch-label">corail</div></div><div><div class="swatch" style="background:#b04a24"></div><div class="swatch-label">terre cuite</div></div><div><div class="swatch" style="background:#2f4a3a"></div><div class="swatch-label">olive</div></div><div><div class="swatch" style="background:#fbe0cf"></div><div class="swatch-label">pêche</div></div><div><div class="swatch" style="background:#e2daf0"></div><div class="swatch-label">lavande</div></div></div>
+    </header>
+
+    <section class="group"><h2 class="group-label">Dégradé sur le fond (tracé prune uni)</h2><div class="group-grid"><div class="card"><p class="card-label">C+A</p><p class="card-title">Base</p><p class="card-desc">Fond Jour (sable) + tracé prune du fond de A · contraste min 10.3:1</p><div class="preview-main"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="168" height="168" role="img" aria-label="Logo C+A — Base"><rect width="512" height="512" rx="108" fill="#f4e7d7"/><g transform="translate(106,106) scale(12.5)" stroke="#3b2a5c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></g></svg></div></div><div class="card"><p class="card-label">V1</p><p class="card-title">Sable → pêche</p><p class="card-desc">Fond diagonal sable → pêche · contraste min 10.0:1</p><div class="preview-main"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="168" height="168" role="img" aria-label="Logo V1 — Sable → pêche"><defs><linearGradient id="b1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f4e7d7"/><stop offset="100%" stop-color="#fbe0cf"/></linearGradient></defs><rect width="512" height="512" rx="108" fill="url(#b1)"/><g transform="translate(106,106) scale(12.5)" stroke="#3b2a5c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></g></svg></div></div><div class="card"><p class="card-label">V2</p><p class="card-title">Aube</p><p class="card-desc">Fond vertical crème → corail clair, comme un ciel de 8 h · contraste min 8.2:1</p><div class="preview-main"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="168" height="168" role="img" aria-label="Logo V2 — Aube"><defs><linearGradient id="b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff6ef"/><stop offset="100%" stop-color="#f6c7b0"/></linearGradient></defs><rect width="512" height="512" rx="108" fill="url(#b2)"/><g transform="translate(106,106) scale(12.5)" stroke="#3b2a5c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></g></svg></div></div><div class="card"><p class="card-label">V3</p><p class="card-title">Halo</p><p class="card-desc">Fond radial : centre lumineux → sable profond · contraste min 8.7:1</p><div class="preview-main"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="168" height="168" role="img" aria-label="Logo V3 — Halo"><defs><radialGradient id="b3" cx="40%" cy="35%" r="75%"><stop offset="0%" stop-color="#fffaf4"/><stop offset="100%" stop-color="#e8d4bd"/></radialGradient></defs><rect width="512" height="512" rx="108" fill="url(#b3)"/><g transform="translate(106,106) scale(12.5)" stroke="#3b2a5c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></g></svg></div></div><div class="card"><p class="card-label">V4</p><p class="card-title">Sable → lavande</p><p class="card-desc">Fond diagonal sable → lavande, en écho à la prune · contraste min 9.3:1</p><div class="preview-main"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="168" height="168" role="img" aria-label="Logo V4 — Sable → lavande"><defs><linearGradient id="b4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f4e7d7"/><stop offset="100%" stop-color="#e2daf0"/></linearGradient></defs><rect width="512" height="512" rx="108" fill="url(#b4)"/><g transform="translate(106,106) scale(12.5)" stroke="#3b2a5c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></g></svg></div></div></div></section><section class="group"><h2 class="group-label">Dégradé sur le tracé (fond sable uni)</h2><div class="group-grid"><div class="card"><p class="card-label">T1</p><p class="card-title">Prune → corail</p><p class="card-desc">Tracé en dégradé prune → corail foncé · contraste min 4.3:1</p><div class="preview-main"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="168" height="168" role="img" aria-label="Logo T1 — Prune → corail"><defs><linearGradient id="s1" x1="4" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3b2a5c"/><stop offset="100%" stop-color="#b8472a"/></linearGradient></defs><rect width="512" height="512" rx="108" fill="#f4e7d7"/><g transform="translate(106,106) scale(12.5)" stroke="url(#s1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></g></svg></div></div><div class="card"><p class="card-label">T2</p><p class="card-title">Prune → terre cuite</p><p class="card-desc">Tracé vertical prune → terre cuite · contraste min 4.5:1</p><div class="preview-main"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="168" height="168" role="img" aria-label="Logo T2 — Prune → terre cuite"><defs><linearGradient id="s2" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3b2a5c"/><stop offset="100%" stop-color="#b04a24"/></linearGradient></defs><rect width="512" height="512" rx="108" fill="#f4e7d7"/><g transform="translate(106,106) scale(12.5)" stroke="url(#s2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></g></svg></div></div><div class="card"><p class="card-label">T3</p><p class="card-title">Prune → olive</p><p class="card-desc">Tracé diagonal prune → olive · contraste min 8.0:1</p><div class="preview-main"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="168" height="168" role="img" aria-label="Logo T3 — Prune → olive"><defs><linearGradient id="s3" x1="4" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3b2a5c"/><stop offset="100%" stop-color="#2f4a3a"/></linearGradient></defs><rect width="512" height="512" rx="108" fill="#f4e7d7"/><g transform="translate(106,106) scale(12.5)" stroke="url(#s3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></g></svg></div></div><div class="card"><p class="card-label">T4</p><p class="card-title">Nuit → prune</p><p class="card-desc">Tracé du doigt le plus haut (nuit) vers la pelote (prune) · contraste min 6.7:1</p><div class="preview-main"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="168" height="168" role="img" aria-label="Logo T4 — Nuit → prune"><defs><linearGradient id="s4" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2a1d45"/><stop offset="100%" stop-color="#5b4385"/></linearGradient></defs><rect width="512" height="512" rx="108" fill="#f4e7d7"/><g transform="translate(106,106) scale(12.5)" stroke="url(#s4)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></g></svg></div></div><div class="card"><p class="card-label">T5</p><p class="card-title">Doigts corail</p><p class="card-desc">Tracé corail en haut (les doigts) → prune en bas (la pelote) · contraste min 4.3:1</p><div class="preview-main"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="168" height="168" role="img" aria-label="Logo T5 — Doigts corail"><defs><linearGradient id="s5" x1="12" y1="3" x2="12" y2="14" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#b8472a"/><stop offset="100%" stop-color="#3b2a5c"/></linearGradient></defs><rect width="512" height="512" rx="108" fill="#f4e7d7"/><g transform="translate(106,106) scale(12.5)" stroke="url(#s5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></g></svg></div></div></div></section><section class="group"><h2 class="group-label">Dégradé sur les deux</h2><div class="group-grid"><div class="card"><p class="card-label">D1</p><p class="card-title">Aube complète</p><p class="card-desc">Fond aube vertical + tracé prune → terre cuite · contraste min 3.6:1</p><div class="preview-main"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="168" height="168" role="img" aria-label="Logo D1 — Aube complète"><defs><linearGradient id="b6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff6ef"/><stop offset="100%" stop-color="#f6c7b0"/></linearGradient><linearGradient id="s6" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3b2a5c"/><stop offset="100%" stop-color="#b04a24"/></linearGradient></defs><rect width="512" height="512" rx="108" fill="url(#b6)"/><g transform="translate(106,106) scale(12.5)" stroke="url(#s6)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></g></svg></div></div><div class="card"><p class="card-label">D2</p><p class="card-title">Halo corail</p><p class="card-desc">Fond radial + tracé prune → corail foncé · contraste min 3.7:1</p><div class="preview-main"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="168" height="168" role="img" aria-label="Logo D2 — Halo corail"><defs><radialGradient id="b7" cx="40%" cy="35%" r="75%"><stop offset="0%" stop-color="#fffaf4"/><stop offset="100%" stop-color="#e8d4bd"/></radialGradient><linearGradient id="s7" x1="4" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3b2a5c"/><stop offset="100%" stop-color="#b8472a"/></linearGradient></defs><rect width="512" height="512" rx="108" fill="url(#b7)"/><g transform="translate(106,106) scale(12.5)" stroke="url(#s7)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></g></svg></div></div><div class="card"><p class="card-label">D3</p><p class="card-title">Lavande</p><p class="card-desc">Fond sable → lavande + tracé nuit → prune · contraste min 6.0:1</p><div class="preview-main"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="168" height="168" role="img" aria-label="Logo D3 — Lavande"><defs><linearGradient id="b8" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f4e7d7"/><stop offset="100%" stop-color="#e2daf0"/></linearGradient><linearGradient id="s8" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2a1d45"/><stop offset="100%" stop-color="#5b4385"/></linearGradient></defs><rect width="512" height="512" rx="108" fill="url(#b8)"/><g transform="translate(106,106) scale(12.5)" stroke="url(#s8)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></g></svg></div></div><div class="card"><p class="card-label">D4</p><p class="card-title">Pêche inversée</p><p class="card-desc">Fond pêche → sable (inverse de V1) + tracé corail → prune · contraste min 4.2:1</p><div class="preview-main"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="168" height="168" role="img" aria-label="Logo D4 — Pêche inversée"><defs><linearGradient id="b9" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fbe0cf"/><stop offset="100%" stop-color="#f4e7d7"/></linearGradient><linearGradient id="s9" x1="12" y1="3" x2="12" y2="14" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#b8472a"/><stop offset="100%" stop-color="#3b2a5c"/></linearGradient></defs><rect width="512" height="512" rx="108" fill="url(#b9)"/><g transform="translate(106,106) scale(12.5)" stroke="url(#s9)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></g></svg></div></div><div class="card"><p class="card-label">D5</p><p class="card-title">Crépuscule</p><p class="card-desc">Fond lavande → pêche + tracé prune uni · contraste min 9.3:1</p><div class="preview-main"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="168" height="168" role="img" aria-label="Logo D5 — Crépuscule"><defs><linearGradient id="b10" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e2daf0"/><stop offset="100%" stop-color="#fbe0cf"/></linearGradient></defs><rect width="512" height="512" rx="108" fill="url(#b10)"/><g transform="translate(106,106) scale(12.5)" stroke="#3b2a5c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></g></svg></div></div></div></section>
+
+    <div class="footer-note">Réponds avec un code (ex : « V2 », « D1 ») ou une combinaison (« fond de V3 + tracé de T5 »). Les teintes ajoutées (corail, terre cuite, lavande…) viennent des directions Petit matin et Sieste.</div>
+  </body>
+</html>

@@ -1,0 +1,1231 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le chat du jour — Moodboard UI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Nunito+Sans:wght@400;700&family=JetBrains+Mono:wght@400;600&family=Abril+Fatface&family=Source+Serif+4:wght@400;600&family=IBM+Plex+Mono:wght@400;600&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700&family=Fira+Code:wght@400;600&family=Rubik+Mono+One&family=Rubik:wght@400;500;700&family=Space+Mono:wght@400;700&family=DM+Serif+Display&family=Karla:wght@400;700&family=DM+Mono:wght@400;500&family=Caveat:wght@600;700&family=Work+Sans:wght@400;600&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+/* ---- Shell neutre (hors directions) ---- */
+body{margin:0;background:#e9e8e4;color:#1f1f1f;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.page{max-width:1320px;margin:0 auto;padding:40px 20px 80px}
+.page-head h1{font-size:30px;margin:0 0 8px}
+.page-head p{margin:0 0 6px;max-width:80ch;line-height:1.5;color:#3d3d3d}
+.page-head{margin-bottom:32px}
+
+/* ---- Mockup commun : uniquement des tokens ---- */
+.direction{background:var(--background);color:var(--foreground);font-family:var(--font-body);border:1px solid var(--border);border-radius:20px;padding:28px;margin:0 0 36px;transition:transform .2s ease,box-shadow .2s ease}
+.direction:hover{transform:translateY(-3px);box-shadow:0 22px 44px -26px color-mix(in srgb,var(--foreground) 50%,transparent)}
+.dir-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:22px}
+.dir-index{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-foreground);margin:0}
+.dir-name{font-family:var(--font-display);font-size:42px;line-height:1.05;margin:6px 0 8px;font-weight:700}
+.dir-tagline{margin:0 0 6px;max-width:70ch;line-height:1.5}
+.dir-sig{margin:0;font-size:14px;color:var(--muted-foreground);max-width:70ch}
+.theme-toggle{flex:none;font:inherit;font-size:14px;background:var(--secondary);color:var(--secondary-foreground);border:1px solid var(--border);border-radius:999px;padding:8px 14px;cursor:pointer}
+.theme-toggle:focus-visible,.btn:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.dir-body{display:grid;grid-template-columns:330px minmax(0,1fr) minmax(0,310px);gap:22px;align-items:start}
+@media (max-width:1120px){.dir-body{grid-template-columns:1fr}.phone{max-width:380px}}
+
+.phone{background:var(--card);color:var(--card-foreground);border:1px solid var(--border);border-radius:calc(var(--radius) + 22px);overflow:hidden;box-shadow:0 18px 36px -24px color-mix(in srgb,var(--foreground) 60%,transparent)}
+.ch-head{position:relative;display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--border);overflow:hidden}
+.avatar{flex:none;width:46px;height:46px;border-radius:50%;background:var(--brand);color:var(--brand-foreground);display:grid;place-items:center;--cat-eye:var(--brand)}
+.avatar svg{width:36px;height:36px}
+.ch-name{font-family:var(--font-display);font-size:18px;line-height:1.1;margin:0}
+.ch-meta{margin:3px 0 0;font-size:12.5px;color:var(--muted-foreground)}
+.feed{display:flex;flex-direction:column;gap:14px;padding:16px 14px;background:var(--muted)}
+.day-pill{align-self:center;font-size:11.5px;background:var(--card);color:var(--card-foreground);border:1px solid var(--border);border-radius:999px;padding:4px 10px}
+.post{position:relative;background:var(--card);color:var(--card-foreground);border:1px solid var(--border);border-radius:var(--radius);padding:8px}
+.post-photo{position:relative;aspect-ratio:4/3;border-radius:calc(var(--radius) * .7);overflow:hidden;display:grid;place-items:end center;background:var(--secondary)}
+.post-gif .post-photo{aspect-ratio:16/9}
+.post-photo .cat{width:58%;height:auto;color:var(--foreground);--cat-eye:var(--chart-3);margin-bottom:-3%}
+.post-gif .post-photo .cat{width:38%}
+.photo-tag{position:absolute;bottom:8px;left:8px;font-family:var(--font-mono);font-size:10.5px;background:var(--card);color:var(--card-foreground);padding:2px 8px;border-radius:999px}
+.post-title{margin:10px 4px 4px;font-size:15px;font-weight:700}
+.post-text{margin:0 4px 8px;font-size:13.5px;line-height:1.45}
+.post-foot{display:flex;justify-content:space-between;align-items:center;padding:0 4px;font-size:12px;color:var(--muted-foreground)}
+.post-gif .post-foot{margin-top:8px}
+.reacts{display:flex;gap:6px}
+.reacts span{background:var(--secondary);color:var(--secondary-foreground);border-radius:999px;padding:2px 8px}
+
+.side{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);color:var(--card-foreground);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.card-label{margin:0 0 10px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-foreground)}
+.bot-code{margin:0;font-family:var(--font-mono);font-size:13px;line-height:1.5;white-space:pre-wrap;background:var(--muted);color:var(--foreground);border-radius:calc(var(--radius) * .6);padding:12px}
+.hint{margin:8px 0 0;font-size:12.5px;color:var(--muted-foreground)}
+.streak{display:flex;align-items:center;gap:12px}
+.streak b{font-family:var(--font-display);font-size:50px;line-height:1;color:var(--brand)}
+.streak small{color:var(--muted-foreground)}
+.chart{display:flex;align-items:flex-end;gap:10px;height:96px;margin-top:14px;border-bottom:1px solid var(--border)}
+.bar{flex:1;display:flex;flex-direction:column-reverse;gap:2px}
+.bar i{display:block;border-radius:3px}
+.s1{background:var(--chart-1)}.s2{background:var(--chart-2)}.s3{background:var(--chart-3)}
+.days{display:flex;gap:10px;margin-top:6px;font-size:11px;color:var(--muted-foreground)}
+.days span{flex:1;text-align:center}
+.legend{display:flex;gap:14px;margin-top:10px;font-size:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.menu{list-style:none;margin:0 0 14px;padding:4px;background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border);border-radius:calc(var(--radius) * .8)}
+.menu li{display:flex;justify-content:space-between;padding:8px 10px;font-size:14px;border-radius:calc(var(--radius) * .6)}
+.menu li.is-hover{background:var(--accent);color:var(--accent-foreground)}
+.menu kbd{font-family:var(--font-mono);font-size:11.5px;color:var(--muted-foreground)}
+.field label{display:block;margin-bottom:6px;font-size:13px;font-weight:600}
+.input{box-sizing:border-box;width:100%;font:inherit;font-family:var(--font-mono);background:var(--background);color:var(--foreground);border:1px solid var(--input);border-radius:calc(var(--radius) * .8);padding:9px 12px;outline:2px solid var(--ring);outline-offset:2px}
+.alert{margin:14px 0;font-size:13px;color:var(--destructive);border:1px solid var(--destructive);border-radius:calc(var(--radius) * .8);padding:9px 11px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:inherit;font-size:14px;font-weight:600;border:1px solid transparent;border-radius:calc(var(--radius) * .8);padding:9px 14px;cursor:pointer}
+.btn-primary{background:var(--primary);color:var(--primary-foreground)}
+.btn-secondary{background:var(--secondary);color:var(--secondary-foreground);border-color:var(--border)}
+.chip-brand{background:var(--brand);color:var(--brand-foreground);font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px}
+
+.fonts{list-style:none;margin:0 0 16px;padding:0}
+.fonts li{margin:5px 0;font-size:16px}
+.fonts code{font-family:var(--font-mono);font-size:11.5px;color:var(--muted-foreground);margin-right:4px}
+.swatches{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.swatches li{display:grid;grid-template-columns:18px auto 1fr;gap:8px;align-items:center;font-family:var(--font-mono);font-size:10.5px}
+.swatches .hx{text-align:right;color:var(--muted-foreground)}
+.sw{width:18px;height:18px;border-radius:4px;border:1px solid var(--border)}
+
+/* ---- Directions : tokens + signature ---- */
+.direction-petit-matin {
+  --font-display: "Bricolage Grotesque", serif;
+  --font-body: "Nunito Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --radius: 1rem;
+  --brand: #db6843;
+  --brand-foreground: #271d3a;
+  --background: #fff6ef;
+  --foreground: #2b2140;
+  --card: #ffffff;
+  --card-foreground: #2b2140;
+  --popover: #ffffff;
+  --popover-foreground: #2b2140;
+  --primary: #3b2a5c;
+  --primary-foreground: #fff6ef;
+  --secondary: #fde7da;
+  --secondary-foreground: #2b2140;
+  --muted: #f8ede6;
+  --muted-foreground: #6e6079;
+  --accent: #fbe1d3;
+  --accent-foreground: #2b2140;
+  --destructive: #c62f3a;
+  --border: #ecdcd2;
+  --input: #968582;
+  --ring: #db6843;
+  --chart-1: #e66d47;
+  --chart-2: #8a6fd1;
+  --chart-3: #be8a2f;
+  --chart-4: #3fa58c;
+  --chart-5: #d9568f;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #2b2140;
+  --sidebar-primary: #3b2a5c;
+  --sidebar-primary-foreground: #fff6ef;
+  --sidebar-accent: #fbe1d3;
+  --sidebar-accent-foreground: #2b2140;
+  --sidebar-border: #ecdcd2;
+  --sidebar-ring: #db6843;
+}
+.direction-petit-matin.dark {
+  --brand: #ff8a63;
+  --brand-foreground: #1c1530;
+  --background: #1c1530;
+  --foreground: #f7ece6;
+  --card: #261d3f;
+  --card-foreground: #f7ece6;
+  --popover: #261d3f;
+  --popover-foreground: #f7ece6;
+  --primary: #ffb59a;
+  --primary-foreground: #1c1530;
+  --secondary: #31274e;
+  --secondary-foreground: #f7ece6;
+  --muted: #2d2447;
+  --muted-foreground: #b9adc9;
+  --accent: #3a2f5c;
+  --accent-foreground: #f7ece6;
+  --destructive: #ff6b6b;
+  --border: #3d3360;
+  --input: #6a5f8a;
+  --ring: #ff8a63;
+  --chart-1: #ff8a63;
+  --chart-2: #a993ff;
+  --chart-3: #ffc65c;
+  --chart-4: #5cd1b0;
+  --chart-5: #ff7fb3;
+  --sidebar: #261d3f;
+  --sidebar-foreground: #f7ece6;
+  --sidebar-primary: #ffb59a;
+  --sidebar-primary-foreground: #1c1530;
+  --sidebar-accent: #3a2f5c;
+  --sidebar-accent-foreground: #f7ece6;
+  --sidebar-border: #3d3360;
+  --sidebar-ring: #ff8a63;
+}
+.direction-petit-matin .ch-head{background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 22%,var(--card)),var(--card))}
+.direction-petit-matin .post-photo{background:radial-gradient(circle at 50% 112%,var(--chart-3) 0 20%,transparent 20.5%),repeating-radial-gradient(circle at 50% 112%,color-mix(in srgb,var(--brand) 30%,transparent) 0 7px,transparent 7px 17px),linear-gradient(180deg,var(--secondary),color-mix(in srgb,var(--brand) 32%,var(--secondary)))}
+.direction-petit-matin .post-photo .cat{--cat-eye:var(--chart-3)}
+
+.direction-gazette {
+  --font-display: "Abril Fatface", serif;
+  --font-body: "Source Serif 4", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --radius: 0.125rem;
+  --brand: #c8302b;
+  --brand-foreground: #ffffff;
+  --background: #f3efe6;
+  --foreground: #141414;
+  --card: #faf7f0;
+  --card-foreground: #141414;
+  --popover: #faf7f0;
+  --popover-foreground: #141414;
+  --primary: #141414;
+  --primary-foreground: #f3efe6;
+  --secondary: #e6e0d3;
+  --secondary-foreground: #141414;
+  --muted: #ebe6db;
+  --muted-foreground: #5a554c;
+  --accent: #e3dccd;
+  --accent-foreground: #141414;
+  --destructive: #8f1d14;
+  --border: #d4ccbc;
+  --input: #8f8778;
+  --ring: #c8302b;
+  --chart-1: #c8302b;
+  --chart-2: #141414;
+  --chart-3: #8a8272;
+  --chart-4: #2f5d8a;
+  --chart-5: #b8862a;
+  --sidebar: #faf7f0;
+  --sidebar-foreground: #141414;
+  --sidebar-primary: #141414;
+  --sidebar-primary-foreground: #f3efe6;
+  --sidebar-accent: #e3dccd;
+  --sidebar-accent-foreground: #141414;
+  --sidebar-border: #d4ccbc;
+  --sidebar-ring: #c8302b;
+}
+.direction-gazette.dark {
+  --brand: #ff5a4f;
+  --brand-foreground: #121212;
+  --background: #121212;
+  --foreground: #ece7dc;
+  --card: #1c1b19;
+  --card-foreground: #ece7dc;
+  --popover: #1c1b19;
+  --popover-foreground: #ece7dc;
+  --primary: #ece7dc;
+  --primary-foreground: #121212;
+  --secondary: #26241f;
+  --secondary-foreground: #ece7dc;
+  --muted: #23211d;
+  --muted-foreground: #a9a296;
+  --accent: #2e2b25;
+  --accent-foreground: #ece7dc;
+  --destructive: #ff8a7e;
+  --border: #34312b;
+  --input: #6b665c;
+  --ring: #ff5a4f;
+  --chart-1: #ff5a4f;
+  --chart-2: #ece7dc;
+  --chart-3: #a8a092;
+  --chart-4: #6fa3d6;
+  --chart-5: #e2b552;
+  --sidebar: #1c1b19;
+  --sidebar-foreground: #ece7dc;
+  --sidebar-primary: #ece7dc;
+  --sidebar-primary-foreground: #121212;
+  --sidebar-accent: #2e2b25;
+  --sidebar-accent-foreground: #ece7dc;
+  --sidebar-border: #34312b;
+  --sidebar-ring: #ff5a4f;
+}
+.direction-gazette .ch-head{border-bottom:4px double var(--foreground)}
+.direction-gazette .ch-name{text-transform:uppercase;letter-spacing:.02em}
+.direction-gazette .post-photo{background:radial-gradient(color-mix(in srgb,var(--foreground) 22%,transparent) 1px,transparent 1.6px) 0 0/6px 6px,var(--muted)}
+.direction-gazette .post-title{font-family:var(--font-display);font-weight:400;font-size:19px}
+.direction-gazette .stamp{position:absolute;top:14px;right:10px;transform:rotate(8deg);font-family:var(--font-mono);font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--brand);border:2px solid var(--brand);padding:3px 7px;border-radius:2px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+
+.direction-pelote {
+  --font-display: "Fredoka", serif;
+  --font-body: "Nunito", sans-serif;
+  --font-mono: "Fira Code", monospace;
+  --radius: 1.5rem;
+  --brand: #e2477a;
+  --brand-foreground: #1c1629;
+  --background: #fdf3f6;
+  --foreground: #2a1e3d;
+  --card: #ffffff;
+  --card-foreground: #2a1e3d;
+  --popover: #ffffff;
+  --popover-foreground: #2a1e3d;
+  --primary: #c73566;
+  --primary-foreground: #ffffff;
+  --secondary: #e3eefc;
+  --secondary-foreground: #1f3a66;
+  --muted: #f6e9ee;
+  --muted-foreground: #75607a;
+  --accent: #f9dfe8;
+  --accent-foreground: #2a1e3d;
+  --destructive: #c2282f;
+  --border: #f0d6df;
+  --input: #a88492;
+  --ring: #4a7fd4;
+  --chart-1: #e2477a;
+  --chart-2: #4a7fd4;
+  --chart-3: #bc832e;
+  --chart-4: #3da28b;
+  --chart-5: #9b6bd6;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #2a1e3d;
+  --sidebar-primary: #c73566;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f9dfe8;
+  --sidebar-accent-foreground: #2a1e3d;
+  --sidebar-border: #f0d6df;
+  --sidebar-ring: #4a7fd4;
+}
+.direction-pelote.dark {
+  --brand: #ff6f9c;
+  --brand-foreground: #1f1726;
+  --background: #1f1726;
+  --foreground: #fbeef3;
+  --card: #2a2033;
+  --card-foreground: #fbeef3;
+  --popover: #2a2033;
+  --popover-foreground: #fbeef3;
+  --primary: #ff8db1;
+  --primary-foreground: #1f1726;
+  --secondary: #23324d;
+  --secondary-foreground: #dce8fb;
+  --muted: #2f2539;
+  --muted-foreground: #c3afc8;
+  --accent: #3b2c46;
+  --accent-foreground: #fbeef3;
+  --destructive: #ff6b74;
+  --border: #3e3049;
+  --input: #78638a;
+  --ring: #7aa6ee;
+  --chart-1: #ff6f9c;
+  --chart-2: #7aa6ee;
+  --chart-3: #ffc15e;
+  --chart-4: #5fd3b8;
+  --chart-5: #bc94f5;
+  --sidebar: #2a2033;
+  --sidebar-foreground: #fbeef3;
+  --sidebar-primary: #ff8db1;
+  --sidebar-primary-foreground: #1f1726;
+  --sidebar-accent: #3b2c46;
+  --sidebar-accent-foreground: #fbeef3;
+  --sidebar-border: #3e3049;
+  --sidebar-ring: #7aa6ee;
+}
+.direction-pelote .ch-head{padding-bottom:22px}
+.direction-pelote .yarn{position:absolute;left:0;right:0;bottom:-6px;width:100%;height:28px}
+.direction-pelote .yarn path{fill:none;stroke:var(--brand);stroke-width:3;stroke-linecap:round}
+.direction-pelote .post-photo{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--chart-2) 18%,transparent) 0 6px,transparent 6px 12px),repeating-linear-gradient(-45deg,color-mix(in srgb,var(--brand) 14%,transparent) 0 6px,transparent 6px 12px),var(--secondary)}
+.direction-pelote .reacts span{border:2px solid var(--border)}
+
+.direction-croquettes {
+  --font-display: "Rubik Mono One", cursive;
+  --font-body: "Rubik", sans-serif;
+  --font-mono: "Space Mono", monospace;
+  --radius: 0.75rem;
+  --brand: #e66011;
+  --brand-foreground: #1b1033;
+  --background: #fff8ec;
+  --foreground: #1b1033;
+  --card: #ffffff;
+  --card-foreground: #1b1033;
+  --popover: #ffffff;
+  --popover-foreground: #1b1033;
+  --primary: #5b2bd1;
+  --primary-foreground: #ffffff;
+  --secondary: #ffe6c7;
+  --secondary-foreground: #1b1033;
+  --muted: #f8efe0;
+  --muted-foreground: #6a5b52;
+  --accent: #ffe9d4;
+  --accent-foreground: #1b1033;
+  --destructive: #d7263d;
+  --border: #f0dfc5;
+  --input: #a38d70;
+  --ring: #5b2bd1;
+  --chart-1: #f26512;
+  --chart-2: #5b2bd1;
+  --chart-3: #1aa37a;
+  --chart-4: #b38e22;
+  --chart-5: #e0408a;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1b1033;
+  --sidebar-primary: #5b2bd1;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffe9d4;
+  --sidebar-accent-foreground: #1b1033;
+  --sidebar-border: #f0dfc5;
+  --sidebar-ring: #5b2bd1;
+}
+.direction-croquettes.dark {
+  --brand: #ff7d2e;
+  --brand-foreground: #170d2c;
+  --background: #170d2c;
+  --foreground: #fff3e2;
+  --card: #22163d;
+  --card-foreground: #fff3e2;
+  --popover: #22163d;
+  --popover-foreground: #fff3e2;
+  --primary: #a07bff;
+  --primary-foreground: #170d2c;
+  --secondary: #2d1f4f;
+  --secondary-foreground: #fff3e2;
+  --muted: #261a44;
+  --muted-foreground: #bcaed6;
+  --accent: #33245a;
+  --accent-foreground: #fff3e2;
+  --destructive: #ff5c72;
+  --border: #3a2b62;
+  --input: #6d5c99;
+  --ring: #a07bff;
+  --chart-1: #ff7d2e;
+  --chart-2: #a07bff;
+  --chart-3: #38d39f;
+  --chart-4: #ffd54d;
+  --chart-5: #ff6fb0;
+  --sidebar: #22163d;
+  --sidebar-foreground: #fff3e2;
+  --sidebar-primary: #a07bff;
+  --sidebar-primary-foreground: #170d2c;
+  --sidebar-accent: #33245a;
+  --sidebar-accent-foreground: #fff3e2;
+  --sidebar-border: #3a2b62;
+  --sidebar-ring: #a07bff;
+}
+.direction-croquettes .ch-head{border-bottom:4px solid var(--primary)}
+.direction-croquettes .ch-name{font-size:15px}
+.direction-croquettes .dir-name{font-size:32px}
+.direction-croquettes .post-photo{background:radial-gradient(circle,color-mix(in srgb,var(--brand) 55%,transparent) 3.5px,transparent 4px) 0 0/24px 24px,radial-gradient(circle,color-mix(in srgb,var(--chart-4) 70%,transparent) 2.5px,transparent 3px) 12px 12px/24px 24px,var(--secondary)}
+.direction-croquettes .promo{position:absolute;top:10px;right:10px;transform:rotate(-6deg);font-family:var(--font-display);font-size:13px;background:var(--brand);color:var(--brand-foreground);padding:6px 10px;border-radius:999px;box-shadow:3px 3px 0 var(--primary)}
+.direction-croquettes .btn-primary{box-shadow:3px 3px 0 var(--brand)}
+
+.direction-sieste {
+  --font-display: "DM Serif Display", serif;
+  --font-body: "Karla", sans-serif;
+  --font-mono: "DM Mono", monospace;
+  --radius: 0.375rem;
+  --brand: #b04a24;
+  --brand-foreground: #ffffff;
+  --background: #f4e7d7;
+  --foreground: #2e1d14;
+  --card: #fbf3e9;
+  --card-foreground: #2e1d14;
+  --popover: #fbf3e9;
+  --popover-foreground: #2e1d14;
+  --primary: #2f4a3a;
+  --primary-foreground: #f4e7d7;
+  --secondary: #e9dccb;
+  --secondary-foreground: #2e1d14;
+  --muted: #eee2d3;
+  --muted-foreground: #6b5545;
+  --accent: #e6d6c2;
+  --accent-foreground: #2e1d14;
+  --destructive: #a8231c;
+  --border: #dcc8b1;
+  --input: #947f6a;
+  --ring: #b04a24;
+  --chart-1: #b04a24;
+  --chart-2: #5f7f4f;
+  --chart-3: #ac802c;
+  --chart-4: #3d6f8f;
+  --chart-5: #8c4a6b;
+  --sidebar: #fbf3e9;
+  --sidebar-foreground: #2e1d14;
+  --sidebar-primary: #2f4a3a;
+  --sidebar-primary-foreground: #f4e7d7;
+  --sidebar-accent: #e6d6c2;
+  --sidebar-accent-foreground: #2e1d14;
+  --sidebar-border: #dcc8b1;
+  --sidebar-ring: #b04a24;
+}
+.direction-sieste.dark {
+  --brand: #e7774a;
+  --brand-foreground: #1d1410;
+  --background: #1d1410;
+  --foreground: #f3e6d6;
+  --card: #281c16;
+  --card-foreground: #f3e6d6;
+  --popover: #281c16;
+  --popover-foreground: #f3e6d6;
+  --primary: #9cc28a;
+  --primary-foreground: #1d1410;
+  --secondary: #33251d;
+  --secondary-foreground: #f3e6d6;
+  --muted: #2e211a;
+  --muted-foreground: #bba591;
+  --accent: #3a2b22;
+  --accent-foreground: #f3e6d6;
+  --destructive: #f2705f;
+  --border: #3f2f25;
+  --input: #7a6553;
+  --ring: #e7774a;
+  --chart-1: #e7774a;
+  --chart-2: #9cc28a;
+  --chart-3: #f0c060;
+  --chart-4: #78aed0;
+  --chart-5: #d78bb0;
+  --sidebar: #281c16;
+  --sidebar-foreground: #f3e6d6;
+  --sidebar-primary: #9cc28a;
+  --sidebar-primary-foreground: #1d1410;
+  --sidebar-accent: #3a2b22;
+  --sidebar-accent-foreground: #f3e6d6;
+  --sidebar-border: #3f2f25;
+  --sidebar-ring: #e7774a;
+}
+.direction-sieste .post-photo{background:repeating-linear-gradient(-35deg,color-mix(in srgb,var(--chart-3) 40%,transparent) 0 14px,transparent 14px 34px),linear-gradient(180deg,var(--secondary),color-mix(in srgb,var(--brand) 26%,var(--secondary)))}
+.direction-sieste .ch-head{background:repeating-linear-gradient(-35deg,color-mix(in srgb,var(--chart-3) 14%,transparent) 0 10px,transparent 10px 26px),var(--card)}
+.direction-sieste .post-title{font-family:var(--font-display);font-weight:400;font-size:18px}
+
+.direction-album {
+  --font-display: "Caveat", cursive;
+  --font-body: "Work Sans", sans-serif;
+  --font-mono: "Courier Prime", monospace;
+  --radius: 0.25rem;
+  --brand: #2f7d74;
+  --brand-foreground: #ffffff;
+  --background: #efe6d6;
+  --foreground: #2a2622;
+  --card: #fffdf8;
+  --card-foreground: #2a2622;
+  --popover: #fffdf8;
+  --popover-foreground: #2a2622;
+  --primary: #2a2622;
+  --primary-foreground: #fffdf8;
+  --secondary: #e4d8c3;
+  --secondary-foreground: #2a2622;
+  --muted: #e8ddcb;
+  --muted-foreground: #645a4d;
+  --accent: #e0d2ba;
+  --accent-foreground: #2a2622;
+  --destructive: #a8281f;
+  --border: #d5c6ad;
+  --input: #8e7e67;
+  --ring: #2f7d74;
+  --chart-1: #2f7d74;
+  --chart-2: #d0684c;
+  --chart-3: #b48b26;
+  --chart-4: #6b5b95;
+  --chart-5: #5e9a7c;
+  --sidebar: #fffdf8;
+  --sidebar-foreground: #2a2622;
+  --sidebar-primary: #2a2622;
+  --sidebar-primary-foreground: #fffdf8;
+  --sidebar-accent: #e0d2ba;
+  --sidebar-accent-foreground: #2a2622;
+  --sidebar-border: #d5c6ad;
+  --sidebar-ring: #2f7d74;
+}
+.direction-album.dark {
+  --brand: #5fb7ab;
+  --brand-foreground: #1e1b18;
+  --background: #1e1b18;
+  --foreground: #f1e8da;
+  --card: #2a2622;
+  --card-foreground: #f1e8da;
+  --popover: #2a2622;
+  --popover-foreground: #f1e8da;
+  --primary: #f1e8da;
+  --primary-foreground: #1e1b18;
+  --secondary: #332e28;
+  --secondary-foreground: #f1e8da;
+  --muted: #2f2a25;
+  --muted-foreground: #b5a993;
+  --accent: #3b352e;
+  --accent-foreground: #f1e8da;
+  --destructive: #ef6f62;
+  --border: #403930;
+  --input: #7c705f;
+  --ring: #5fb7ab;
+  --chart-1: #5fb7ab;
+  --chart-2: #f0957b;
+  --chart-3: #f6d27a;
+  --chart-4: #a594d0;
+  --chart-5: #a3d1bb;
+  --sidebar: #2a2622;
+  --sidebar-foreground: #f1e8da;
+  --sidebar-primary: #f1e8da;
+  --sidebar-primary-foreground: #1e1b18;
+  --sidebar-accent: #3b352e;
+  --sidebar-accent-foreground: #f1e8da;
+  --sidebar-border: #403930;
+  --sidebar-ring: #5fb7ab;
+}
+.direction-album .post:first-of-type{transform:rotate(-1.6deg);box-shadow:0 10px 18px -12px color-mix(in srgb,var(--foreground) 55%,transparent)}
+.direction-album .post-photo{border:8px solid var(--card);border-bottom-width:22px;outline:1px solid var(--border);background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 20%,var(--secondary)),var(--secondary));overflow:visible}
+.direction-album .tape{position:absolute;top:-16px;left:50%;width:76px;height:22px;transform:translateX(-50%) rotate(-4deg);background:color-mix(in srgb,var(--brand) 55%,transparent)}
+.direction-album .post-title,.direction-album .ch-name{font-family:var(--font-display);font-size:24px;font-weight:700}
+.direction-album .dir-name{font-size:52px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cat" viewBox="0 0 120 120">
+    <path d="M86 100 C108 98 112 74 99 64" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="60" cy="90" rx="29" ry="24" fill="currentColor"/>
+    <polygon points="42,42 44,18 58,32" fill="currentColor"/>
+    <polygon points="78,42 76,18 62,32" fill="currentColor"/>
+    <circle cx="60" cy="50" r="21" fill="currentColor"/>
+    <ellipse cx="52" cy="49" rx="2.8" ry="4" style="fill:var(--cat-eye)"/>
+    <ellipse cx="68" cy="49" rx="2.8" ry="4" style="fill:var(--cat-eye)"/>
+    <path d="M57 57 h6 l-3 3 z" style="fill:var(--cat-eye)"/>
+  </symbol>
+</svg>
+<main class="page">
+  <header class="page-head">
+    <h1>Le chat du jour — 6 directions de design</h1>
+    <p>Pas de site web ici : l’identité vit dans la <b>Chaîne WhatsApp</b> (photo de profil, posts du matin) et dans le <b>bot Telegram</b> (message de légende à copier). Chaque direction maquette donc ces écrans, avec de vrais contenus du projet.</p>
+    <p>Bouton « Thème » sur chaque carte pour voir la version sombre. Les illustrations de chat remplacent les photos TheCatAPI ; le logo définitif viendra à l’étape suivante.</p>
+  </header>
+
+<section class="direction direction-petit-matin" aria-labelledby="t-petit-matin">
+  <header class="dir-head">
+    <div>
+      <p class="dir-index">01 · petit-matin</p>
+      <h2 class="dir-name" id="t-petit-matin">Petit matin</h2>
+      <p class="dir-tagline">L’aube vue de la fenêtre de la cuisine : corail du soleil qui se lève, prune de la nuit qui s’en va. Le rendez-vous de 8 h, en couleurs.</p>
+      <p class="dir-sig"><b>Signature :</b> Soleil levant : arc rayé qui monte derrière le chat, dégradé d’aube dans l’en-tête.</p>
+    </div>
+    <button type="button" class="theme-toggle" onclick="this.closest('.direction').classList.toggle('dark')" aria-label="Basculer entre thème clair et sombre pour Petit matin">☀ / ☾ Thème</button>
+  </header>
+  <div class="dir-body">
+    <div class="phone" aria-label="Aperçu de la Chaîne WhatsApp">
+      <div class="ch-head">
+        <div class="avatar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#cat"/></svg></div>
+        <div><p class="ch-name">Le chat du jour</p><p class="ch-meta">Chaîne · 4 abonnés</p></div>
+        
+      </div>
+      <div class="feed">
+        <span class="day-pill">Vendredi 5 décembre</span>
+        <article class="post">
+          <div class="post-photo"><svg class="cat" viewBox="0 0 120 120" role="img" aria-label="Illustration d’un chat assis"><use href="#cat"/></svg><span class="photo-tag">Photo</span></div>
+          <p class="post-title">🐱 Le chat du jour — Maine Coon</p>
+          <p class="post-text">Fun fact : un chat passe environ 70 % de sa vie à dormir. Bonne journée la famille ☀️</p>
+          <div class="post-foot"><span class="reacts"><span>😻 4</span><span>❤️ 3</span><span>😂 1</span></span><time>08:07</time></div>
+        </article>
+        <article class="post post-gif">
+          <div class="post-photo"><svg class="cat" viewBox="0 0 120 120" role="img" aria-label="GIF d’un chat"><use href="#cat"/></svg><span class="photo-tag">GIF · 960 px</span></div>
+          <div class="post-foot"><span class="reacts"><span>😂 2</span><span>😻 1</span></span><time>08:08</time></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="card">
+        <p class="card-label">Bot Telegram · message de légende</p>
+        <pre class="bot-code">🐱 Le chat du jour — ven. 5 déc.
+Fun fact : un chat passe environ 70 % de sa vie à dormir.</pre>
+        <p class="hint">Un appui pour copier, puis coller dans la Chaîne.</p>
+      </div>
+      <div class="card">
+        <p class="card-label">Cette semaine</p>
+        <div class="streak"><b>42</b><span>matins d’affilée<br><small>sans un seul jour sans chat</small></span></div>
+        <div class="chart" role="img" aria-label="Réactions par jour sur la semaine"><div class="bar"><i class="s1" style="height:27px"></i><i class="s2" style="height:18px"></i><i class="s3" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:36px"></i><i class="s2" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:18px"></i><i class="s2" style="height:27px"></i><i class="s3" style="height:18px"></i></div><div class="bar"><i class="s1" style="height:36px"></i><i class="s2" style="height:27px"></i><i class="s3" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:36px"></i><i class="s2" style="height:27px"></i><i class="s3" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:9px"></i><i class="s2" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:27px"></i><i class="s2" style="height:18px"></i><i class="s3" style="height:18px"></i></div></div>
+        <div class="days"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+        <div class="legend"><span><i class="s1"></i>😻</span><span><i class="s2"></i>❤️</span><span><i class="s3"></i>😂</span></div>
+      </div>
+      <div class="card">
+        <p class="card-label">Réglages du bot</p>
+        <ul class="menu" role="menu">
+          <li role="menuitem">Envoyer maintenant <kbd>/chat</kbd></li>
+          <li role="menuitem" class="is-hover">Passer aujourd’hui</li>
+          <li role="menuitem">Changer la race du jour</li>
+        </ul>
+        <div class="field"><label for="h-petit-matin">Heure d’envoi (POST_TIME)</label><input class="input" id="h-petit-matin" value="08:00" readonly></div>
+        <p class="alert" role="status">⚠ TheCatAPI injoignable — repli sur CATAAS</p>
+        <div class="btns"><button type="button" class="btn btn-primary">Envoyer le chat du jour</button><button type="button" class="btn btn-secondary">Aperçu</button><span class="chip-brand">Nouveau</span></div>
+      </div>
+    </div>
+
+    <div class="card tokens">
+      <p class="card-label">Typographie</p>
+      <ul class="fonts">
+        <li style="font-family:var(--font-display)"><code>--font-display</code> — Bricolage Grotesque</li>
+        <li style="font-family:var(--font-body)"><code>--font-body</code> — Nunito Sans</li>
+        <li style="font-family:var(--font-mono)"><code>--font-mono</code> — JetBrains Mono</li>
+        <li><code>--radius</code> — 1rem</li>
+      </ul>
+      <p class="card-label">Palette (clair · ☾ sombre)</p>
+      <ul class="swatches">
+        <li><span class="sw" style="background:var(--brand)"></span><code>--brand</code><span class="hx">#db6843 · ☾ #ff8a63</span></li>
+        <li><span class="sw" style="background:var(--brand-foreground)"></span><code>--brand-foreground</code><span class="hx">#271d3a · ☾ #1c1530</span></li>
+        <li><span class="sw" style="background:var(--background)"></span><code>--background</code><span class="hx">#fff6ef · ☾ #1c1530</span></li>
+        <li><span class="sw" style="background:var(--foreground)"></span><code>--foreground</code><span class="hx">#2b2140 · ☾ #f7ece6</span></li>
+        <li><span class="sw" style="background:var(--card)"></span><code>--card</code><span class="hx">#ffffff · ☾ #261d3f</span></li>
+        <li><span class="sw" style="background:var(--card-foreground)"></span><code>--card-foreground</code><span class="hx">#2b2140 · ☾ #f7ece6</span></li>
+        <li><span class="sw" style="background:var(--popover)"></span><code>--popover</code><span class="hx">#ffffff · ☾ #261d3f</span></li>
+        <li><span class="sw" style="background:var(--popover-foreground)"></span><code>--popover-foreground</code><span class="hx">#2b2140 · ☾ #f7ece6</span></li>
+        <li><span class="sw" style="background:var(--primary)"></span><code>--primary</code><span class="hx">#3b2a5c · ☾ #ffb59a</span></li>
+        <li><span class="sw" style="background:var(--primary-foreground)"></span><code>--primary-foreground</code><span class="hx">#fff6ef · ☾ #1c1530</span></li>
+        <li><span class="sw" style="background:var(--secondary)"></span><code>--secondary</code><span class="hx">#fde7da · ☾ #31274e</span></li>
+        <li><span class="sw" style="background:var(--secondary-foreground)"></span><code>--secondary-foreground</code><span class="hx">#2b2140 · ☾ #f7ece6</span></li>
+        <li><span class="sw" style="background:var(--muted)"></span><code>--muted</code><span class="hx">#f8ede6 · ☾ #2d2447</span></li>
+        <li><span class="sw" style="background:var(--muted-foreground)"></span><code>--muted-foreground</code><span class="hx">#6e6079 · ☾ #b9adc9</span></li>
+        <li><span class="sw" style="background:var(--accent)"></span><code>--accent</code><span class="hx">#fbe1d3 · ☾ #3a2f5c</span></li>
+        <li><span class="sw" style="background:var(--accent-foreground)"></span><code>--accent-foreground</code><span class="hx">#2b2140 · ☾ #f7ece6</span></li>
+        <li><span class="sw" style="background:var(--destructive)"></span><code>--destructive</code><span class="hx">#c62f3a · ☾ #ff6b6b</span></li>
+        <li><span class="sw" style="background:var(--border)"></span><code>--border</code><span class="hx">#ecdcd2 · ☾ #3d3360</span></li>
+        <li><span class="sw" style="background:var(--input)"></span><code>--input</code><span class="hx">#968582 · ☾ #6a5f8a</span></li>
+        <li><span class="sw" style="background:var(--ring)"></span><code>--ring</code><span class="hx">#db6843 · ☾ #ff8a63</span></li>
+        <li><span class="sw" style="background:var(--chart-1)"></span><code>--chart-1</code><span class="hx">#e66d47 · ☾ #ff8a63</span></li>
+        <li><span class="sw" style="background:var(--chart-2)"></span><code>--chart-2</code><span class="hx">#8a6fd1 · ☾ #a993ff</span></li>
+        <li><span class="sw" style="background:var(--chart-3)"></span><code>--chart-3</code><span class="hx">#be8a2f · ☾ #ffc65c</span></li>
+        <li><span class="sw" style="background:var(--chart-4)"></span><code>--chart-4</code><span class="hx">#3fa58c · ☾ #5cd1b0</span></li>
+        <li><span class="sw" style="background:var(--chart-5)"></span><code>--chart-5</code><span class="hx">#d9568f · ☾ #ff7fb3</span></li>
+        <li><span class="sw" style="background:var(--sidebar)"></span><code>--sidebar</code><span class="hx">#ffffff · ☾ #261d3f</span></li>
+        <li><span class="sw" style="background:var(--sidebar-foreground)"></span><code>--sidebar-foreground</code><span class="hx">#2b2140 · ☾ #f7ece6</span></li>
+        <li><span class="sw" style="background:var(--sidebar-primary)"></span><code>--sidebar-primary</code><span class="hx">#3b2a5c · ☾ #ffb59a</span></li>
+        <li><span class="sw" style="background:var(--sidebar-primary-foreground)"></span><code>--sidebar-primary-foreground</code><span class="hx">#fff6ef · ☾ #1c1530</span></li>
+        <li><span class="sw" style="background:var(--sidebar-accent)"></span><code>--sidebar-accent</code><span class="hx">#fbe1d3 · ☾ #3a2f5c</span></li>
+        <li><span class="sw" style="background:var(--sidebar-accent-foreground)"></span><code>--sidebar-accent-foreground</code><span class="hx">#2b2140 · ☾ #f7ece6</span></li>
+        <li><span class="sw" style="background:var(--sidebar-border)"></span><code>--sidebar-border</code><span class="hx">#ecdcd2 · ☾ #3d3360</span></li>
+        <li><span class="sw" style="background:var(--sidebar-ring)"></span><code>--sidebar-ring</code><span class="hx">#db6843 · ☾ #ff8a63</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="direction direction-gazette" aria-labelledby="t-gazette">
+  <header class="dir-head">
+    <div>
+      <p class="dir-index">02 · gazette</p>
+      <h2 class="dir-name" id="t-gazette">La Gazette féline</h2>
+      <p class="dir-tagline">« Le chat du jour » comme le journal du matin : encre noire, papier journal, tampon rouge de l’édition. La une, c’est le chat.</p>
+      <p class="dir-sig"><b>Signature :</b> Filet double de journal sous le titre, trame de points d’impression sur la photo, tampon « Édition du matin ».</p>
+    </div>
+    <button type="button" class="theme-toggle" onclick="this.closest('.direction').classList.toggle('dark')" aria-label="Basculer entre thème clair et sombre pour La Gazette féline">☀ / ☾ Thème</button>
+  </header>
+  <div class="dir-body">
+    <div class="phone" aria-label="Aperçu de la Chaîne WhatsApp">
+      <div class="ch-head">
+        <div class="avatar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#cat"/></svg></div>
+        <div><p class="ch-name">Le chat du jour</p><p class="ch-meta">Chaîne · 4 abonnés</p></div>
+        
+      </div>
+      <div class="feed">
+        <span class="day-pill">Vendredi 5 décembre</span>
+        <article class="post">
+          <div class="post-photo"><span class="stamp">Édition du matin</span><svg class="cat" viewBox="0 0 120 120" role="img" aria-label="Illustration d’un chat assis"><use href="#cat"/></svg><span class="photo-tag">Photo</span></div>
+          <p class="post-title">🐱 Le chat du jour — Maine Coon</p>
+          <p class="post-text">Fun fact : un chat passe environ 70 % de sa vie à dormir. Bonne journée la famille ☀️</p>
+          <div class="post-foot"><span class="reacts"><span>😻 4</span><span>❤️ 3</span><span>😂 1</span></span><time>08:07</time></div>
+        </article>
+        <article class="post post-gif">
+          <div class="post-photo"><svg class="cat" viewBox="0 0 120 120" role="img" aria-label="GIF d’un chat"><use href="#cat"/></svg><span class="photo-tag">GIF · 960 px</span></div>
+          <div class="post-foot"><span class="reacts"><span>😂 2</span><span>😻 1</span></span><time>08:08</time></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="card">
+        <p class="card-label">Bot Telegram · message de légende</p>
+        <pre class="bot-code">🐱 Le chat du jour — ven. 5 déc.
+Fun fact : un chat passe environ 70 % de sa vie à dormir.</pre>
+        <p class="hint">Un appui pour copier, puis coller dans la Chaîne.</p>
+      </div>
+      <div class="card">
+        <p class="card-label">Cette semaine</p>
+        <div class="streak"><b>42</b><span>matins d’affilée<br><small>sans un seul jour sans chat</small></span></div>
+        <div class="chart" role="img" aria-label="Réactions par jour sur la semaine"><div class="bar"><i class="s1" style="height:27px"></i><i class="s2" style="height:18px"></i><i class="s3" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:36px"></i><i class="s2" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:18px"></i><i class="s2" style="height:27px"></i><i class="s3" style="height:18px"></i></div><div class="bar"><i class="s1" style="height:36px"></i><i class="s2" style="height:27px"></i><i class="s3" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:36px"></i><i class="s2" style="height:27px"></i><i class="s3" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:9px"></i><i class="s2" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:27px"></i><i class="s2" style="height:18px"></i><i class="s3" style="height:18px"></i></div></div>
+        <div class="days"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+        <div class="legend"><span><i class="s1"></i>😻</span><span><i class="s2"></i>❤️</span><span><i class="s3"></i>😂</span></div>
+      </div>
+      <div class="card">
+        <p class="card-label">Réglages du bot</p>
+        <ul class="menu" role="menu">
+          <li role="menuitem">Envoyer maintenant <kbd>/chat</kbd></li>
+          <li role="menuitem" class="is-hover">Passer aujourd’hui</li>
+          <li role="menuitem">Changer la race du jour</li>
+        </ul>
+        <div class="field"><label for="h-gazette">Heure d’envoi (POST_TIME)</label><input class="input" id="h-gazette" value="08:00" readonly></div>
+        <p class="alert" role="status">⚠ TheCatAPI injoignable — repli sur CATAAS</p>
+        <div class="btns"><button type="button" class="btn btn-primary">Envoyer le chat du jour</button><button type="button" class="btn btn-secondary">Aperçu</button><span class="chip-brand">Nouveau</span></div>
+      </div>
+    </div>
+
+    <div class="card tokens">
+      <p class="card-label">Typographie</p>
+      <ul class="fonts">
+        <li style="font-family:var(--font-display)"><code>--font-display</code> — Abril Fatface</li>
+        <li style="font-family:var(--font-body)"><code>--font-body</code> — Source Serif 4</li>
+        <li style="font-family:var(--font-mono)"><code>--font-mono</code> — IBM Plex Mono</li>
+        <li><code>--radius</code> — 0.125rem</li>
+      </ul>
+      <p class="card-label">Palette (clair · ☾ sombre)</p>
+      <ul class="swatches">
+        <li><span class="sw" style="background:var(--brand)"></span><code>--brand</code><span class="hx">#c8302b · ☾ #ff5a4f</span></li>
+        <li><span class="sw" style="background:var(--brand-foreground)"></span><code>--brand-foreground</code><span class="hx">#ffffff · ☾ #121212</span></li>
+        <li><span class="sw" style="background:var(--background)"></span><code>--background</code><span class="hx">#f3efe6 · ☾ #121212</span></li>
+        <li><span class="sw" style="background:var(--foreground)"></span><code>--foreground</code><span class="hx">#141414 · ☾ #ece7dc</span></li>
+        <li><span class="sw" style="background:var(--card)"></span><code>--card</code><span class="hx">#faf7f0 · ☾ #1c1b19</span></li>
+        <li><span class="sw" style="background:var(--card-foreground)"></span><code>--card-foreground</code><span class="hx">#141414 · ☾ #ece7dc</span></li>
+        <li><span class="sw" style="background:var(--popover)"></span><code>--popover</code><span class="hx">#faf7f0 · ☾ #1c1b19</span></li>
+        <li><span class="sw" style="background:var(--popover-foreground)"></span><code>--popover-foreground</code><span class="hx">#141414 · ☾ #ece7dc</span></li>
+        <li><span class="sw" style="background:var(--primary)"></span><code>--primary</code><span class="hx">#141414 · ☾ #ece7dc</span></li>
+        <li><span class="sw" style="background:var(--primary-foreground)"></span><code>--primary-foreground</code><span class="hx">#f3efe6 · ☾ #121212</span></li>
+        <li><span class="sw" style="background:var(--secondary)"></span><code>--secondary</code><span class="hx">#e6e0d3 · ☾ #26241f</span></li>
+        <li><span class="sw" style="background:var(--secondary-foreground)"></span><code>--secondary-foreground</code><span class="hx">#141414 · ☾ #ece7dc</span></li>
+        <li><span class="sw" style="background:var(--muted)"></span><code>--muted</code><span class="hx">#ebe6db · ☾ #23211d</span></li>
+        <li><span class="sw" style="background:var(--muted-foreground)"></span><code>--muted-foreground</code><span class="hx">#5a554c · ☾ #a9a296</span></li>
+        <li><span class="sw" style="background:var(--accent)"></span><code>--accent</code><span class="hx">#e3dccd · ☾ #2e2b25</span></li>
+        <li><span class="sw" style="background:var(--accent-foreground)"></span><code>--accent-foreground</code><span class="hx">#141414 · ☾ #ece7dc</span></li>
+        <li><span class="sw" style="background:var(--destructive)"></span><code>--destructive</code><span class="hx">#8f1d14 · ☾ #ff8a7e</span></li>
+        <li><span class="sw" style="background:var(--border)"></span><code>--border</code><span class="hx">#d4ccbc · ☾ #34312b</span></li>
+        <li><span class="sw" style="background:var(--input)"></span><code>--input</code><span class="hx">#8f8778 · ☾ #6b665c</span></li>
+        <li><span class="sw" style="background:var(--ring)"></span><code>--ring</code><span class="hx">#c8302b · ☾ #ff5a4f</span></li>
+        <li><span class="sw" style="background:var(--chart-1)"></span><code>--chart-1</code><span class="hx">#c8302b · ☾ #ff5a4f</span></li>
+        <li><span class="sw" style="background:var(--chart-2)"></span><code>--chart-2</code><span class="hx">#141414 · ☾ #ece7dc</span></li>
+        <li><span class="sw" style="background:var(--chart-3)"></span><code>--chart-3</code><span class="hx">#8a8272 · ☾ #a8a092</span></li>
+        <li><span class="sw" style="background:var(--chart-4)"></span><code>--chart-4</code><span class="hx">#2f5d8a · ☾ #6fa3d6</span></li>
+        <li><span class="sw" style="background:var(--chart-5)"></span><code>--chart-5</code><span class="hx">#b8862a · ☾ #e2b552</span></li>
+        <li><span class="sw" style="background:var(--sidebar)"></span><code>--sidebar</code><span class="hx">#faf7f0 · ☾ #1c1b19</span></li>
+        <li><span class="sw" style="background:var(--sidebar-foreground)"></span><code>--sidebar-foreground</code><span class="hx">#141414 · ☾ #ece7dc</span></li>
+        <li><span class="sw" style="background:var(--sidebar-primary)"></span><code>--sidebar-primary</code><span class="hx">#141414 · ☾ #ece7dc</span></li>
+        <li><span class="sw" style="background:var(--sidebar-primary-foreground)"></span><code>--sidebar-primary-foreground</code><span class="hx">#f3efe6 · ☾ #121212</span></li>
+        <li><span class="sw" style="background:var(--sidebar-accent)"></span><code>--sidebar-accent</code><span class="hx">#e3dccd · ☾ #2e2b25</span></li>
+        <li><span class="sw" style="background:var(--sidebar-accent-foreground)"></span><code>--sidebar-accent-foreground</code><span class="hx">#141414 · ☾ #ece7dc</span></li>
+        <li><span class="sw" style="background:var(--sidebar-border)"></span><code>--sidebar-border</code><span class="hx">#d4ccbc · ☾ #34312b</span></li>
+        <li><span class="sw" style="background:var(--sidebar-ring)"></span><code>--sidebar-ring</code><span class="hx">#c8302b · ☾ #ff5a4f</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="direction direction-pelote" aria-labelledby="t-pelote">
+  <header class="dir-head">
+    <div>
+      <p class="dir-index">03 · pelote</p>
+      <h2 class="dir-name" id="t-pelote">Pelote</h2>
+      <p class="dir-tagline">La pelote de laine qui roule sous le canapé : framboise et bleu layette, formes rondes, un fil qui serpente d’un message à l’autre.</p>
+      <p class="dir-sig"><b>Signature :</b> Fil de laine ondulé qui traverse l’en-tête, maille tricotée en fond de photo.</p>
+    </div>
+    <button type="button" class="theme-toggle" onclick="this.closest('.direction').classList.toggle('dark')" aria-label="Basculer entre thème clair et sombre pour Pelote">☀ / ☾ Thème</button>
+  </header>
+  <div class="dir-body">
+    <div class="phone" aria-label="Aperçu de la Chaîne WhatsApp">
+      <div class="ch-head">
+        <div class="avatar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#cat"/></svg></div>
+        <div><p class="ch-name">Le chat du jour</p><p class="ch-meta">Chaîne · 4 abonnés</p></div>
+        <svg class="yarn" viewBox="0 0 330 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 C 40 6, 80 6, 112 22 S 182 40, 222 18 S 292 2, 330 26"/></svg>
+      </div>
+      <div class="feed">
+        <span class="day-pill">Vendredi 5 décembre</span>
+        <article class="post">
+          <div class="post-photo"><svg class="cat" viewBox="0 0 120 120" role="img" aria-label="Illustration d’un chat assis"><use href="#cat"/></svg><span class="photo-tag">Photo</span></div>
+          <p class="post-title">🐱 Le chat du jour — Maine Coon</p>
+          <p class="post-text">Fun fact : un chat passe environ 70 % de sa vie à dormir. Bonne journée la famille ☀️</p>
+          <div class="post-foot"><span class="reacts"><span>😻 4</span><span>❤️ 3</span><span>😂 1</span></span><time>08:07</time></div>
+        </article>
+        <article class="post post-gif">
+          <div class="post-photo"><svg class="cat" viewBox="0 0 120 120" role="img" aria-label="GIF d’un chat"><use href="#cat"/></svg><span class="photo-tag">GIF · 960 px</span></div>
+          <div class="post-foot"><span class="reacts"><span>😂 2</span><span>😻 1</span></span><time>08:08</time></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="card">
+        <p class="card-label">Bot Telegram · message de légende</p>
+        <pre class="bot-code">🐱 Le chat du jour — ven. 5 déc.
+Fun fact : un chat passe environ 70 % de sa vie à dormir.</pre>
+        <p class="hint">Un appui pour copier, puis coller dans la Chaîne.</p>
+      </div>
+      <div class="card">
+        <p class="card-label">Cette semaine</p>
+        <div class="streak"><b>42</b><span>matins d’affilée<br><small>sans un seul jour sans chat</small></span></div>
+        <div class="chart" role="img" aria-label="Réactions par jour sur la semaine"><div class="bar"><i class="s1" style="height:27px"></i><i class="s2" style="height:18px"></i><i class="s3" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:36px"></i><i class="s2" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:18px"></i><i class="s2" style="height:27px"></i><i class="s3" style="height:18px"></i></div><div class="bar"><i class="s1" style="height:36px"></i><i class="s2" style="height:27px"></i><i class="s3" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:36px"></i><i class="s2" style="height:27px"></i><i class="s3" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:9px"></i><i class="s2" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:27px"></i><i class="s2" style="height:18px"></i><i class="s3" style="height:18px"></i></div></div>
+        <div class="days"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+        <div class="legend"><span><i class="s1"></i>😻</span><span><i class="s2"></i>❤️</span><span><i class="s3"></i>😂</span></div>
+      </div>
+      <div class="card">
+        <p class="card-label">Réglages du bot</p>
+        <ul class="menu" role="menu">
+          <li role="menuitem">Envoyer maintenant <kbd>/chat</kbd></li>
+          <li role="menuitem" class="is-hover">Passer aujourd’hui</li>
+          <li role="menuitem">Changer la race du jour</li>
+        </ul>
+        <div class="field"><label for="h-pelote">Heure d’envoi (POST_TIME)</label><input class="input" id="h-pelote" value="08:00" readonly></div>
+        <p class="alert" role="status">⚠ TheCatAPI injoignable — repli sur CATAAS</p>
+        <div class="btns"><button type="button" class="btn btn-primary">Envoyer le chat du jour</button><button type="button" class="btn btn-secondary">Aperçu</button><span class="chip-brand">Nouveau</span></div>
+      </div>
+    </div>
+
+    <div class="card tokens">
+      <p class="card-label">Typographie</p>
+      <ul class="fonts">
+        <li style="font-family:var(--font-display)"><code>--font-display</code> — Fredoka</li>
+        <li style="font-family:var(--font-body)"><code>--font-body</code> — Nunito</li>
+        <li style="font-family:var(--font-mono)"><code>--font-mono</code> — Fira Code</li>
+        <li><code>--radius</code> — 1.5rem</li>
+      </ul>
+      <p class="card-label">Palette (clair · ☾ sombre)</p>
+      <ul class="swatches">
+        <li><span class="sw" style="background:var(--brand)"></span><code>--brand</code><span class="hx">#e2477a · ☾ #ff6f9c</span></li>
+        <li><span class="sw" style="background:var(--brand-foreground)"></span><code>--brand-foreground</code><span class="hx">#1c1629 · ☾ #1f1726</span></li>
+        <li><span class="sw" style="background:var(--background)"></span><code>--background</code><span class="hx">#fdf3f6 · ☾ #1f1726</span></li>
+        <li><span class="sw" style="background:var(--foreground)"></span><code>--foreground</code><span class="hx">#2a1e3d · ☾ #fbeef3</span></li>
+        <li><span class="sw" style="background:var(--card)"></span><code>--card</code><span class="hx">#ffffff · ☾ #2a2033</span></li>
+        <li><span class="sw" style="background:var(--card-foreground)"></span><code>--card-foreground</code><span class="hx">#2a1e3d · ☾ #fbeef3</span></li>
+        <li><span class="sw" style="background:var(--popover)"></span><code>--popover</code><span class="hx">#ffffff · ☾ #2a2033</span></li>
+        <li><span class="sw" style="background:var(--popover-foreground)"></span><code>--popover-foreground</code><span class="hx">#2a1e3d · ☾ #fbeef3</span></li>
+        <li><span class="sw" style="background:var(--primary)"></span><code>--primary</code><span class="hx">#c73566 · ☾ #ff8db1</span></li>
+        <li><span class="sw" style="background:var(--primary-foreground)"></span><code>--primary-foreground</code><span class="hx">#ffffff · ☾ #1f1726</span></li>
+        <li><span class="sw" style="background:var(--secondary)"></span><code>--secondary</code><span class="hx">#e3eefc · ☾ #23324d</span></li>
+        <li><span class="sw" style="background:var(--secondary-foreground)"></span><code>--secondary-foreground</code><span class="hx">#1f3a66 · ☾ #dce8fb</span></li>
+        <li><span class="sw" style="background:var(--muted)"></span><code>--muted</code><span class="hx">#f6e9ee · ☾ #2f2539</span></li>
+        <li><span class="sw" style="background:var(--muted-foreground)"></span><code>--muted-foreground</code><span class="hx">#75607a · ☾ #c3afc8</span></li>
+        <li><span class="sw" style="background:var(--accent)"></span><code>--accent</code><span class="hx">#f9dfe8 · ☾ #3b2c46</span></li>
+        <li><span class="sw" style="background:var(--accent-foreground)"></span><code>--accent-foreground</code><span class="hx">#2a1e3d · ☾ #fbeef3</span></li>
+        <li><span class="sw" style="background:var(--destructive)"></span><code>--destructive</code><span class="hx">#c2282f · ☾ #ff6b74</span></li>
+        <li><span class="sw" style="background:var(--border)"></span><code>--border</code><span class="hx">#f0d6df · ☾ #3e3049</span></li>
+        <li><span class="sw" style="background:var(--input)"></span><code>--input</code><span class="hx">#a88492 · ☾ #78638a</span></li>
+        <li><span class="sw" style="background:var(--ring)"></span><code>--ring</code><span class="hx">#4a7fd4 · ☾ #7aa6ee</span></li>
+        <li><span class="sw" style="background:var(--chart-1)"></span><code>--chart-1</code><span class="hx">#e2477a · ☾ #ff6f9c</span></li>
+        <li><span class="sw" style="background:var(--chart-2)"></span><code>--chart-2</code><span class="hx">#4a7fd4 · ☾ #7aa6ee</span></li>
+        <li><span class="sw" style="background:var(--chart-3)"></span><code>--chart-3</code><span class="hx">#bc832e · ☾ #ffc15e</span></li>
+        <li><span class="sw" style="background:var(--chart-4)"></span><code>--chart-4</code><span class="hx">#3da28b · ☾ #5fd3b8</span></li>
+        <li><span class="sw" style="background:var(--chart-5)"></span><code>--chart-5</code><span class="hx">#9b6bd6 · ☾ #bc94f5</span></li>
+        <li><span class="sw" style="background:var(--sidebar)"></span><code>--sidebar</code><span class="hx">#ffffff · ☾ #2a2033</span></li>
+        <li><span class="sw" style="background:var(--sidebar-foreground)"></span><code>--sidebar-foreground</code><span class="hx">#2a1e3d · ☾ #fbeef3</span></li>
+        <li><span class="sw" style="background:var(--sidebar-primary)"></span><code>--sidebar-primary</code><span class="hx">#c73566 · ☾ #ff8db1</span></li>
+        <li><span class="sw" style="background:var(--sidebar-primary-foreground)"></span><code>--sidebar-primary-foreground</code><span class="hx">#ffffff · ☾ #1f1726</span></li>
+        <li><span class="sw" style="background:var(--sidebar-accent)"></span><code>--sidebar-accent</code><span class="hx">#f9dfe8 · ☾ #3b2c46</span></li>
+        <li><span class="sw" style="background:var(--sidebar-accent-foreground)"></span><code>--sidebar-accent-foreground</code><span class="hx">#2a1e3d · ☾ #fbeef3</span></li>
+        <li><span class="sw" style="background:var(--sidebar-border)"></span><code>--sidebar-border</code><span class="hx">#f0d6df · ☾ #3e3049</span></li>
+        <li><span class="sw" style="background:var(--sidebar-ring)"></span><code>--sidebar-ring</code><span class="hx">#4a7fd4 · ☾ #7aa6ee</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="direction direction-croquettes" aria-labelledby="t-croquettes">
+  <header class="dir-head">
+    <div>
+      <p class="dir-index">04 · croquettes</p>
+      <h2 class="dir-name" id="t-croquettes">Croquettes</h2>
+      <p class="dir-tagline">Le paquet de croquettes posé sur le plan de travail : orange vif, violet franc, typo qui crie « miam ». La version la plus pop.</p>
+      <p class="dir-sig"><b>Signature :</b> Semis de croquettes (ronds et étoiles) en fond, gros badge « ×2 GIF » façon étiquette promo.</p>
+    </div>
+    <button type="button" class="theme-toggle" onclick="this.closest('.direction').classList.toggle('dark')" aria-label="Basculer entre thème clair et sombre pour Croquettes">☀ / ☾ Thème</button>
+  </header>
+  <div class="dir-body">
+    <div class="phone" aria-label="Aperçu de la Chaîne WhatsApp">
+      <div class="ch-head">
+        <div class="avatar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#cat"/></svg></div>
+        <div><p class="ch-name">Le chat du jour</p><p class="ch-meta">Chaîne · 4 abonnés</p></div>
+        
+      </div>
+      <div class="feed">
+        <span class="day-pill">Vendredi 5 décembre</span>
+        <article class="post">
+          <div class="post-photo"><span class="promo">×2 GIF</span><svg class="cat" viewBox="0 0 120 120" role="img" aria-label="Illustration d’un chat assis"><use href="#cat"/></svg><span class="photo-tag">Photo</span></div>
+          <p class="post-title">🐱 Le chat du jour — Maine Coon</p>
+          <p class="post-text">Fun fact : un chat passe environ 70 % de sa vie à dormir. Bonne journée la famille ☀️</p>
+          <div class="post-foot"><span class="reacts"><span>😻 4</span><span>❤️ 3</span><span>😂 1</span></span><time>08:07</time></div>
+        </article>
+        <article class="post post-gif">
+          <div class="post-photo"><svg class="cat" viewBox="0 0 120 120" role="img" aria-label="GIF d’un chat"><use href="#cat"/></svg><span class="photo-tag">GIF · 960 px</span></div>
+          <div class="post-foot"><span class="reacts"><span>😂 2</span><span>😻 1</span></span><time>08:08</time></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="card">
+        <p class="card-label">Bot Telegram · message de légende</p>
+        <pre class="bot-code">🐱 Le chat du jour — ven. 5 déc.
+Fun fact : un chat passe environ 70 % de sa vie à dormir.</pre>
+        <p class="hint">Un appui pour copier, puis coller dans la Chaîne.</p>
+      </div>
+      <div class="card">
+        <p class="card-label">Cette semaine</p>
+        <div class="streak"><b>42</b><span>matins d’affilée<br><small>sans un seul jour sans chat</small></span></div>
+        <div class="chart" role="img" aria-label="Réactions par jour sur la semaine"><div class="bar"><i class="s1" style="height:27px"></i><i class="s2" style="height:18px"></i><i class="s3" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:36px"></i><i class="s2" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:18px"></i><i class="s2" style="height:27px"></i><i class="s3" style="height:18px"></i></div><div class="bar"><i class="s1" style="height:36px"></i><i class="s2" style="height:27px"></i><i class="s3" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:36px"></i><i class="s2" style="height:27px"></i><i class="s3" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:9px"></i><i class="s2" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:27px"></i><i class="s2" style="height:18px"></i><i class="s3" style="height:18px"></i></div></div>
+        <div class="days"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+        <div class="legend"><span><i class="s1"></i>😻</span><span><i class="s2"></i>❤️</span><span><i class="s3"></i>😂</span></div>
+      </div>
+      <div class="card">
+        <p class="card-label">Réglages du bot</p>
+        <ul class="menu" role="menu">
+          <li role="menuitem">Envoyer maintenant <kbd>/chat</kbd></li>
+          <li role="menuitem" class="is-hover">Passer aujourd’hui</li>
+          <li role="menuitem">Changer la race du jour</li>
+        </ul>
+        <div class="field"><label for="h-croquettes">Heure d’envoi (POST_TIME)</label><input class="input" id="h-croquettes" value="08:00" readonly></div>
+        <p class="alert" role="status">⚠ TheCatAPI injoignable — repli sur CATAAS</p>
+        <div class="btns"><button type="button" class="btn btn-primary">Envoyer le chat du jour</button><button type="button" class="btn btn-secondary">Aperçu</button><span class="chip-brand">Nouveau</span></div>
+      </div>
+    </div>
+
+    <div class="card tokens">
+      <p class="card-label">Typographie</p>
+      <ul class="fonts">
+        <li style="font-family:var(--font-display)"><code>--font-display</code> — Rubik Mono One</li>
+        <li style="font-family:var(--font-body)"><code>--font-body</code> — Rubik</li>
+        <li style="font-family:var(--font-mono)"><code>--font-mono</code> — Space Mono</li>
+        <li><code>--radius</code> — 0.75rem</li>
+      </ul>
+      <p class="card-label">Palette (clair · ☾ sombre)</p>
+      <ul class="swatches">
+        <li><span class="sw" style="background:var(--brand)"></span><code>--brand</code><span class="hx">#e66011 · ☾ #ff7d2e</span></li>
+        <li><span class="sw" style="background:var(--brand-foreground)"></span><code>--brand-foreground</code><span class="hx">#1b1033 · ☾ #170d2c</span></li>
+        <li><span class="sw" style="background:var(--background)"></span><code>--background</code><span class="hx">#fff8ec · ☾ #170d2c</span></li>
+        <li><span class="sw" style="background:var(--foreground)"></span><code>--foreground</code><span class="hx">#1b1033 · ☾ #fff3e2</span></li>
+        <li><span class="sw" style="background:var(--card)"></span><code>--card</code><span class="hx">#ffffff · ☾ #22163d</span></li>
+        <li><span class="sw" style="background:var(--card-foreground)"></span><code>--card-foreground</code><span class="hx">#1b1033 · ☾ #fff3e2</span></li>
+        <li><span class="sw" style="background:var(--popover)"></span><code>--popover</code><span class="hx">#ffffff · ☾ #22163d</span></li>
+        <li><span class="sw" style="background:var(--popover-foreground)"></span><code>--popover-foreground</code><span class="hx">#1b1033 · ☾ #fff3e2</span></li>
+        <li><span class="sw" style="background:var(--primary)"></span><code>--primary</code><span class="hx">#5b2bd1 · ☾ #a07bff</span></li>
+        <li><span class="sw" style="background:var(--primary-foreground)"></span><code>--primary-foreground</code><span class="hx">#ffffff · ☾ #170d2c</span></li>
+        <li><span class="sw" style="background:var(--secondary)"></span><code>--secondary</code><span class="hx">#ffe6c7 · ☾ #2d1f4f</span></li>
+        <li><span class="sw" style="background:var(--secondary-foreground)"></span><code>--secondary-foreground</code><span class="hx">#1b1033 · ☾ #fff3e2</span></li>
+        <li><span class="sw" style="background:var(--muted)"></span><code>--muted</code><span class="hx">#f8efe0 · ☾ #261a44</span></li>
+        <li><span class="sw" style="background:var(--muted-foreground)"></span><code>--muted-foreground</code><span class="hx">#6a5b52 · ☾ #bcaed6</span></li>
+        <li><span class="sw" style="background:var(--accent)"></span><code>--accent</code><span class="hx">#ffe9d4 · ☾ #33245a</span></li>
+        <li><span class="sw" style="background:var(--accent-foreground)"></span><code>--accent-foreground</code><span class="hx">#1b1033 · ☾ #fff3e2</span></li>
+        <li><span class="sw" style="background:var(--destructive)"></span><code>--destructive</code><span class="hx">#d7263d · ☾ #ff5c72</span></li>
+        <li><span class="sw" style="background:var(--border)"></span><code>--border</code><span class="hx">#f0dfc5 · ☾ #3a2b62</span></li>
+        <li><span class="sw" style="background:var(--input)"></span><code>--input</code><span class="hx">#a38d70 · ☾ #6d5c99</span></li>
+        <li><span class="sw" style="background:var(--ring)"></span><code>--ring</code><span class="hx">#5b2bd1 · ☾ #a07bff</span></li>
+        <li><span class="sw" style="background:var(--chart-1)"></span><code>--chart-1</code><span class="hx">#f26512 · ☾ #ff7d2e</span></li>
+        <li><span class="sw" style="background:var(--chart-2)"></span><code>--chart-2</code><span class="hx">#5b2bd1 · ☾ #a07bff</span></li>
+        <li><span class="sw" style="background:var(--chart-3)"></span><code>--chart-3</code><span class="hx">#1aa37a · ☾ #38d39f</span></li>
+        <li><span class="sw" style="background:var(--chart-4)"></span><code>--chart-4</code><span class="hx">#b38e22 · ☾ #ffd54d</span></li>
+        <li><span class="sw" style="background:var(--chart-5)"></span><code>--chart-5</code><span class="hx">#e0408a · ☾ #ff6fb0</span></li>
+        <li><span class="sw" style="background:var(--sidebar)"></span><code>--sidebar</code><span class="hx">#ffffff · ☾ #22163d</span></li>
+        <li><span class="sw" style="background:var(--sidebar-foreground)"></span><code>--sidebar-foreground</code><span class="hx">#1b1033 · ☾ #fff3e2</span></li>
+        <li><span class="sw" style="background:var(--sidebar-primary)"></span><code>--sidebar-primary</code><span class="hx">#5b2bd1 · ☾ #a07bff</span></li>
+        <li><span class="sw" style="background:var(--sidebar-primary-foreground)"></span><code>--sidebar-primary-foreground</code><span class="hx">#ffffff · ☾ #170d2c</span></li>
+        <li><span class="sw" style="background:var(--sidebar-accent)"></span><code>--sidebar-accent</code><span class="hx">#ffe9d4 · ☾ #33245a</span></li>
+        <li><span class="sw" style="background:var(--sidebar-accent-foreground)"></span><code>--sidebar-accent-foreground</code><span class="hx">#1b1033 · ☾ #fff3e2</span></li>
+        <li><span class="sw" style="background:var(--sidebar-border)"></span><code>--sidebar-border</code><span class="hx">#f0dfc5 · ☾ #3a2b62</span></li>
+        <li><span class="sw" style="background:var(--sidebar-ring)"></span><code>--sidebar-ring</code><span class="hx">#5b2bd1 · ☾ #a07bff</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="direction direction-sieste" aria-labelledby="t-sieste">
+  <header class="dir-head">
+    <div>
+      <p class="dir-index">05 · sieste</p>
+      <h2 class="dir-name" id="t-sieste">Sieste au soleil</h2>
+      <p class="dir-tagline">Le rayon de soleil sur le parquet où le chat finit toujours par s’étaler : terre cuite, ocre, vert olive, lumière qui passe à travers le store.</p>
+      <p class="dir-sig"><b>Signature :</b> Bandes de lumière diagonales du store vénitien, posées sur la photo comme un rayon d’après-midi.</p>
+    </div>
+    <button type="button" class="theme-toggle" onclick="this.closest('.direction').classList.toggle('dark')" aria-label="Basculer entre thème clair et sombre pour Sieste au soleil">☀ / ☾ Thème</button>
+  </header>
+  <div class="dir-body">
+    <div class="phone" aria-label="Aperçu de la Chaîne WhatsApp">
+      <div class="ch-head">
+        <div class="avatar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#cat"/></svg></div>
+        <div><p class="ch-name">Le chat du jour</p><p class="ch-meta">Chaîne · 4 abonnés</p></div>
+        
+      </div>
+      <div class="feed">
+        <span class="day-pill">Vendredi 5 décembre</span>
+        <article class="post">
+          <div class="post-photo"><svg class="cat" viewBox="0 0 120 120" role="img" aria-label="Illustration d’un chat assis"><use href="#cat"/></svg><span class="photo-tag">Photo</span></div>
+          <p class="post-title">🐱 Le chat du jour — Maine Coon</p>
+          <p class="post-text">Fun fact : un chat passe environ 70 % de sa vie à dormir. Bonne journée la famille ☀️</p>
+          <div class="post-foot"><span class="reacts"><span>😻 4</span><span>❤️ 3</span><span>😂 1</span></span><time>08:07</time></div>
+        </article>
+        <article class="post post-gif">
+          <div class="post-photo"><svg class="cat" viewBox="0 0 120 120" role="img" aria-label="GIF d’un chat"><use href="#cat"/></svg><span class="photo-tag">GIF · 960 px</span></div>
+          <div class="post-foot"><span class="reacts"><span>😂 2</span><span>😻 1</span></span><time>08:08</time></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="card">
+        <p class="card-label">Bot Telegram · message de légende</p>
+        <pre class="bot-code">🐱 Le chat du jour — ven. 5 déc.
+Fun fact : un chat passe environ 70 % de sa vie à dormir.</pre>
+        <p class="hint">Un appui pour copier, puis coller dans la Chaîne.</p>
+      </div>
+      <div class="card">
+        <p class="card-label">Cette semaine</p>
+        <div class="streak"><b>42</b><span>matins d’affilée<br><small>sans un seul jour sans chat</small></span></div>
+        <div class="chart" role="img" aria-label="Réactions par jour sur la semaine"><div class="bar"><i class="s1" style="height:27px"></i><i class="s2" style="height:18px"></i><i class="s3" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:36px"></i><i class="s2" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:18px"></i><i class="s2" style="height:27px"></i><i class="s3" style="height:18px"></i></div><div class="bar"><i class="s1" style="height:36px"></i><i class="s2" style="height:27px"></i><i class="s3" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:36px"></i><i class="s2" style="height:27px"></i><i class="s3" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:9px"></i><i class="s2" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:27px"></i><i class="s2" style="height:18px"></i><i class="s3" style="height:18px"></i></div></div>
+        <div class="days"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+        <div class="legend"><span><i class="s1"></i>😻</span><span><i class="s2"></i>❤️</span><span><i class="s3"></i>😂</span></div>
+      </div>
+      <div class="card">
+        <p class="card-label">Réglages du bot</p>
+        <ul class="menu" role="menu">
+          <li role="menuitem">Envoyer maintenant <kbd>/chat</kbd></li>
+          <li role="menuitem" class="is-hover">Passer aujourd’hui</li>
+          <li role="menuitem">Changer la race du jour</li>
+        </ul>
+        <div class="field"><label for="h-sieste">Heure d’envoi (POST_TIME)</label><input class="input" id="h-sieste" value="08:00" readonly></div>
+        <p class="alert" role="status">⚠ TheCatAPI injoignable — repli sur CATAAS</p>
+        <div class="btns"><button type="button" class="btn btn-primary">Envoyer le chat du jour</button><button type="button" class="btn btn-secondary">Aperçu</button><span class="chip-brand">Nouveau</span></div>
+      </div>
+    </div>
+
+    <div class="card tokens">
+      <p class="card-label">Typographie</p>
+      <ul class="fonts">
+        <li style="font-family:var(--font-display)"><code>--font-display</code> — DM Serif Display</li>
+        <li style="font-family:var(--font-body)"><code>--font-body</code> — Karla</li>
+        <li style="font-family:var(--font-mono)"><code>--font-mono</code> — DM Mono</li>
+        <li><code>--radius</code> — 0.375rem</li>
+      </ul>
+      <p class="card-label">Palette (clair · ☾ sombre)</p>
+      <ul class="swatches">
+        <li><span class="sw" style="background:var(--brand)"></span><code>--brand</code><span class="hx">#b04a24 · ☾ #e7774a</span></li>
+        <li><span class="sw" style="background:var(--brand-foreground)"></span><code>--brand-foreground</code><span class="hx">#ffffff · ☾ #1d1410</span></li>
+        <li><span class="sw" style="background:var(--background)"></span><code>--background</code><span class="hx">#f4e7d7 · ☾ #1d1410</span></li>
+        <li><span class="sw" style="background:var(--foreground)"></span><code>--foreground</code><span class="hx">#2e1d14 · ☾ #f3e6d6</span></li>
+        <li><span class="sw" style="background:var(--card)"></span><code>--card</code><span class="hx">#fbf3e9 · ☾ #281c16</span></li>
+        <li><span class="sw" style="background:var(--card-foreground)"></span><code>--card-foreground</code><span class="hx">#2e1d14 · ☾ #f3e6d6</span></li>
+        <li><span class="sw" style="background:var(--popover)"></span><code>--popover</code><span class="hx">#fbf3e9 · ☾ #281c16</span></li>
+        <li><span class="sw" style="background:var(--popover-foreground)"></span><code>--popover-foreground</code><span class="hx">#2e1d14 · ☾ #f3e6d6</span></li>
+        <li><span class="sw" style="background:var(--primary)"></span><code>--primary</code><span class="hx">#2f4a3a · ☾ #9cc28a</span></li>
+        <li><span class="sw" style="background:var(--primary-foreground)"></span><code>--primary-foreground</code><span class="hx">#f4e7d7 · ☾ #1d1410</span></li>
+        <li><span class="sw" style="background:var(--secondary)"></span><code>--secondary</code><span class="hx">#e9dccb · ☾ #33251d</span></li>
+        <li><span class="sw" style="background:var(--secondary-foreground)"></span><code>--secondary-foreground</code><span class="hx">#2e1d14 · ☾ #f3e6d6</span></li>
+        <li><span class="sw" style="background:var(--muted)"></span><code>--muted</code><span class="hx">#eee2d3 · ☾ #2e211a</span></li>
+        <li><span class="sw" style="background:var(--muted-foreground)"></span><code>--muted-foreground</code><span class="hx">#6b5545 · ☾ #bba591</span></li>
+        <li><span class="sw" style="background:var(--accent)"></span><code>--accent</code><span class="hx">#e6d6c2 · ☾ #3a2b22</span></li>
+        <li><span class="sw" style="background:var(--accent-foreground)"></span><code>--accent-foreground</code><span class="hx">#2e1d14 · ☾ #f3e6d6</span></li>
+        <li><span class="sw" style="background:var(--destructive)"></span><code>--destructive</code><span class="hx">#a8231c · ☾ #f2705f</span></li>
+        <li><span class="sw" style="background:var(--border)"></span><code>--border</code><span class="hx">#dcc8b1 · ☾ #3f2f25</span></li>
+        <li><span class="sw" style="background:var(--input)"></span><code>--input</code><span class="hx">#947f6a · ☾ #7a6553</span></li>
+        <li><span class="sw" style="background:var(--ring)"></span><code>--ring</code><span class="hx">#b04a24 · ☾ #e7774a</span></li>
+        <li><span class="sw" style="background:var(--chart-1)"></span><code>--chart-1</code><span class="hx">#b04a24 · ☾ #e7774a</span></li>
+        <li><span class="sw" style="background:var(--chart-2)"></span><code>--chart-2</code><span class="hx">#5f7f4f · ☾ #9cc28a</span></li>
+        <li><span class="sw" style="background:var(--chart-3)"></span><code>--chart-3</code><span class="hx">#ac802c · ☾ #f0c060</span></li>
+        <li><span class="sw" style="background:var(--chart-4)"></span><code>--chart-4</code><span class="hx">#3d6f8f · ☾ #78aed0</span></li>
+        <li><span class="sw" style="background:var(--chart-5)"></span><code>--chart-5</code><span class="hx">#8c4a6b · ☾ #d78bb0</span></li>
+        <li><span class="sw" style="background:var(--sidebar)"></span><code>--sidebar</code><span class="hx">#fbf3e9 · ☾ #281c16</span></li>
+        <li><span class="sw" style="background:var(--sidebar-foreground)"></span><code>--sidebar-foreground</code><span class="hx">#2e1d14 · ☾ #f3e6d6</span></li>
+        <li><span class="sw" style="background:var(--sidebar-primary)"></span><code>--sidebar-primary</code><span class="hx">#2f4a3a · ☾ #9cc28a</span></li>
+        <li><span class="sw" style="background:var(--sidebar-primary-foreground)"></span><code>--sidebar-primary-foreground</code><span class="hx">#f4e7d7 · ☾ #1d1410</span></li>
+        <li><span class="sw" style="background:var(--sidebar-accent)"></span><code>--sidebar-accent</code><span class="hx">#e6d6c2 · ☾ #3a2b22</span></li>
+        <li><span class="sw" style="background:var(--sidebar-accent-foreground)"></span><code>--sidebar-accent-foreground</code><span class="hx">#2e1d14 · ☾ #f3e6d6</span></li>
+        <li><span class="sw" style="background:var(--sidebar-border)"></span><code>--sidebar-border</code><span class="hx">#dcc8b1 · ☾ #3f2f25</span></li>
+        <li><span class="sw" style="background:var(--sidebar-ring)"></span><code>--sidebar-ring</code><span class="hx">#b04a24 · ☾ #e7774a</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="direction direction-album" aria-labelledby="t-album">
+  <header class="dir-head">
+    <div>
+      <p class="dir-index">06 · album</p>
+      <h2 class="dir-name" id="t-album">Album de famille</h2>
+      <p class="dir-tagline">L’album photo que l’on feuillette chez les grands-parents : papier kraft, tirage polaroïd un peu de travers, scotch washi et légende à la main.</p>
+      <p class="dir-sig"><b>Signature :</b> Tirage polaroïd penché avec marge blanche, morceau de scotch washi, titre manuscrit.</p>
+    </div>
+    <button type="button" class="theme-toggle" onclick="this.closest('.direction').classList.toggle('dark')" aria-label="Basculer entre thème clair et sombre pour Album de famille">☀ / ☾ Thème</button>
+  </header>
+  <div class="dir-body">
+    <div class="phone" aria-label="Aperçu de la Chaîne WhatsApp">
+      <div class="ch-head">
+        <div class="avatar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#cat"/></svg></div>
+        <div><p class="ch-name">Le chat du jour</p><p class="ch-meta">Chaîne · 4 abonnés</p></div>
+        
+      </div>
+      <div class="feed">
+        <span class="day-pill">Vendredi 5 décembre</span>
+        <article class="post">
+          <div class="post-photo"><span class="tape" aria-hidden="true"></span><svg class="cat" viewBox="0 0 120 120" role="img" aria-label="Illustration d’un chat assis"><use href="#cat"/></svg><span class="photo-tag">Photo</span></div>
+          <p class="post-title">🐱 Le chat du jour — Maine Coon</p>
+          <p class="post-text">Fun fact : un chat passe environ 70 % de sa vie à dormir. Bonne journée la famille ☀️</p>
+          <div class="post-foot"><span class="reacts"><span>😻 4</span><span>❤️ 3</span><span>😂 1</span></span><time>08:07</time></div>
+        </article>
+        <article class="post post-gif">
+          <div class="post-photo"><svg class="cat" viewBox="0 0 120 120" role="img" aria-label="GIF d’un chat"><use href="#cat"/></svg><span class="photo-tag">GIF · 960 px</span></div>
+          <div class="post-foot"><span class="reacts"><span>😂 2</span><span>😻 1</span></span><time>08:08</time></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="card">
+        <p class="card-label">Bot Telegram · message de légende</p>
+        <pre class="bot-code">🐱 Le chat du jour — ven. 5 déc.
+Fun fact : un chat passe environ 70 % de sa vie à dormir.</pre>
+        <p class="hint">Un appui pour copier, puis coller dans la Chaîne.</p>
+      </div>
+      <div class="card">
+        <p class="card-label">Cette semaine</p>
+        <div class="streak"><b>42</b><span>matins d’affilée<br><small>sans un seul jour sans chat</small></span></div>
+        <div class="chart" role="img" aria-label="Réactions par jour sur la semaine"><div class="bar"><i class="s1" style="height:27px"></i><i class="s2" style="height:18px"></i><i class="s3" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:36px"></i><i class="s2" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:18px"></i><i class="s2" style="height:27px"></i><i class="s3" style="height:18px"></i></div><div class="bar"><i class="s1" style="height:36px"></i><i class="s2" style="height:27px"></i><i class="s3" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:36px"></i><i class="s2" style="height:27px"></i><i class="s3" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:9px"></i><i class="s2" style="height:9px"></i></div><div class="bar"><i class="s1" style="height:27px"></i><i class="s2" style="height:18px"></i><i class="s3" style="height:18px"></i></div></div>
+        <div class="days"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+        <div class="legend"><span><i class="s1"></i>😻</span><span><i class="s2"></i>❤️</span><span><i class="s3"></i>😂</span></div>
+      </div>
+      <div class="card">
+        <p class="card-label">Réglages du bot</p>
+        <ul class="menu" role="menu">
+          <li role="menuitem">Envoyer maintenant <kbd>/chat</kbd></li>
+          <li role="menuitem" class="is-hover">Passer aujourd’hui</li>
+          <li role="menuitem">Changer la race du jour</li>
+        </ul>
+        <div class="field"><label for="h-album">Heure d’envoi (POST_TIME)</label><input class="input" id="h-album" value="08:00" readonly></div>
+        <p class="alert" role="status">⚠ TheCatAPI injoignable — repli sur CATAAS</p>
+        <div class="btns"><button type="button" class="btn btn-primary">Envoyer le chat du jour</button><button type="button" class="btn btn-secondary">Aperçu</button><span class="chip-brand">Nouveau</span></div>
+      </div>
+    </div>
+
+    <div class="card tokens">
+      <p class="card-label">Typographie</p>
+      <ul class="fonts">
+        <li style="font-family:var(--font-display)"><code>--font-display</code> — Caveat</li>
+        <li style="font-family:var(--font-body)"><code>--font-body</code> — Work Sans</li>
+        <li style="font-family:var(--font-mono)"><code>--font-mono</code> — Courier Prime</li>
+        <li><code>--radius</code> — 0.25rem</li>
+      </ul>
+      <p class="card-label">Palette (clair · ☾ sombre)</p>
+      <ul class="swatches">
+        <li><span class="sw" style="background:var(--brand)"></span><code>--brand</code><span class="hx">#2f7d74 · ☾ #5fb7ab</span></li>
+        <li><span class="sw" style="background:var(--brand-foreground)"></span><code>--brand-foreground</code><span class="hx">#ffffff · ☾ #1e1b18</span></li>
+        <li><span class="sw" style="background:var(--background)"></span><code>--background</code><span class="hx">#efe6d6 · ☾ #1e1b18</span></li>
+        <li><span class="sw" style="background:var(--foreground)"></span><code>--foreground</code><span class="hx">#2a2622 · ☾ #f1e8da</span></li>
+        <li><span class="sw" style="background:var(--card)"></span><code>--card</code><span class="hx">#fffdf8 · ☾ #2a2622</span></li>
+        <li><span class="sw" style="background:var(--card-foreground)"></span><code>--card-foreground</code><span class="hx">#2a2622 · ☾ #f1e8da</span></li>
+        <li><span class="sw" style="background:var(--popover)"></span><code>--popover</code><span class="hx">#fffdf8 · ☾ #2a2622</span></li>
+        <li><span class="sw" style="background:var(--popover-foreground)"></span><code>--popover-foreground</code><span class="hx">#2a2622 · ☾ #f1e8da</span></li>
+        <li><span class="sw" style="background:var(--primary)"></span><code>--primary</code><span class="hx">#2a2622 · ☾ #f1e8da</span></li>
+        <li><span class="sw" style="background:var(--primary-foreground)"></span><code>--primary-foreground</code><span class="hx">#fffdf8 · ☾ #1e1b18</span></li>
+        <li><span class="sw" style="background:var(--secondary)"></span><code>--secondary</code><span class="hx">#e4d8c3 · ☾ #332e28</span></li>
+        <li><span class="sw" style="background:var(--secondary-foreground)"></span><code>--secondary-foreground</code><span class="hx">#2a2622 · ☾ #f1e8da</span></li>
+        <li><span class="sw" style="background:var(--muted)"></span><code>--muted</code><span class="hx">#e8ddcb · ☾ #2f2a25</span></li>
+        <li><span class="sw" style="background:var(--muted-foreground)"></span><code>--muted-foreground</code><span class="hx">#645a4d · ☾ #b5a993</span></li>
+        <li><span class="sw" style="background:var(--accent)"></span><code>--accent</code><span class="hx">#e0d2ba · ☾ #3b352e</span></li>
+        <li><span class="sw" style="background:var(--accent-foreground)"></span><code>--accent-foreground</code><span class="hx">#2a2622 · ☾ #f1e8da</span></li>
+        <li><span class="sw" style="background:var(--destructive)"></span><code>--destructive</code><span class="hx">#a8281f · ☾ #ef6f62</span></li>
+        <li><span class="sw" style="background:var(--border)"></span><code>--border</code><span class="hx">#d5c6ad · ☾ #403930</span></li>
+        <li><span class="sw" style="background:var(--input)"></span><code>--input</code><span class="hx">#8e7e67 · ☾ #7c705f</span></li>
+        <li><span class="sw" style="background:var(--ring)"></span><code>--ring</code><span class="hx">#2f7d74 · ☾ #5fb7ab</span></li>
+        <li><span class="sw" style="background:var(--chart-1)"></span><code>--chart-1</code><span class="hx">#2f7d74 · ☾ #5fb7ab</span></li>
+        <li><span class="sw" style="background:var(--chart-2)"></span><code>--chart-2</code><span class="hx">#d0684c · ☾ #f0957b</span></li>
+        <li><span class="sw" style="background:var(--chart-3)"></span><code>--chart-3</code><span class="hx">#b48b26 · ☾ #f6d27a</span></li>
+        <li><span class="sw" style="background:var(--chart-4)"></span><code>--chart-4</code><span class="hx">#6b5b95 · ☾ #a594d0</span></li>
+        <li><span class="sw" style="background:var(--chart-5)"></span><code>--chart-5</code><span class="hx">#5e9a7c · ☾ #a3d1bb</span></li>
+        <li><span class="sw" style="background:var(--sidebar)"></span><code>--sidebar</code><span class="hx">#fffdf8 · ☾ #2a2622</span></li>
+        <li><span class="sw" style="background:var(--sidebar-foreground)"></span><code>--sidebar-foreground</code><span class="hx">#2a2622 · ☾ #f1e8da</span></li>
+        <li><span class="sw" style="background:var(--sidebar-primary)"></span><code>--sidebar-primary</code><span class="hx">#2a2622 · ☾ #f1e8da</span></li>
+        <li><span class="sw" style="background:var(--sidebar-primary-foreground)"></span><code>--sidebar-primary-foreground</code><span class="hx">#fffdf8 · ☾ #1e1b18</span></li>
+        <li><span class="sw" style="background:var(--sidebar-accent)"></span><code>--sidebar-accent</code><span class="hx">#e0d2ba · ☾ #3b352e</span></li>
+        <li><span class="sw" style="background:var(--sidebar-accent-foreground)"></span><code>--sidebar-accent-foreground</code><span class="hx">#2a2622 · ☾ #f1e8da</span></li>
+        <li><span class="sw" style="background:var(--sidebar-border)"></span><code>--sidebar-border</code><span class="hx">#d5c6ad · ☾ #403930</span></li>
+        <li><span class="sw" style="background:var(--sidebar-ring)"></span><code>--sidebar-ring</code><span class="hx">#2f7d74 · ☾ #5fb7ab</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>
