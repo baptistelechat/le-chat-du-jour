@@ -9,7 +9,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "chat-id": "tsx --env-file=.env src/get-chat-id.ts",
-    "send-once": "tsx --env-file=.env src/send-once.ts"
+    "send-once": "tsx --env-file=.env src/send-once.ts",
+    "bot": "tsx --env-file=.env src/bot.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

@@ -14,15 +14,15 @@ Relancer : `node src/bench.ts` (Node ≥ 22.18, aucune dépendance). Chaque pass
 
 ## API testées
 
-| API                             | Appel                                                                       |
-| ------------------------------- | --------------------------------------------------------------------------- |
-| TheCatAPI aléatoire             | `GET https://api.thecatapi.com/v1/images/search`                            |
-| TheCatAPI GIF                   | `GET https://api.thecatapi.com/v1/images/search?mime_types=gif`             |
-| TheCatAPI avec races (sans clé) | `GET https://api.thecatapi.com/v1/images/search?has_breeds=1`               |
-| TheCatAPI avec races (avec clé) | idem + header `x-api-key` : **non testé**, pas de `CAT_API_KEY` dans `.env` |
-| CATAAS aléatoire                | `GET https://cataas.com/cat?json=true`                                      |
-| CATAAS tag « cute »             | `GET https://cataas.com/cat/cute?json=true`                                 |
-| MeowFacts FR (5 appels)         | `GET https://meowfacts.herokuapp.com/?lang=fra`                             |
+| API                             | Appel                                                                                                        |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| TheCatAPI aléatoire             | `GET https://api.thecatapi.com/v1/images/search`                                                             |
+| TheCatAPI GIF                   | `GET https://api.thecatapi.com/v1/images/search?mime_types=gif`                                              |
+| TheCatAPI avec races (sans clé) | `GET https://api.thecatapi.com/v1/images/search?has_breeds=1`                                                |
+| TheCatAPI avec races (avec clé) | idem + header `x-api-key` : non testé lors du passage (clé ajoutée ensuite, voir « Stock vérifié avec clé ») |
+| CATAAS aléatoire                | `GET https://cataas.com/cat?json=true`                                                                       |
+| CATAAS tag « cute »             | `GET https://cataas.com/cat/cute?json=true`                                                                  |
+| MeowFacts FR (5 appels)         | `GET https://meowfacts.herokuapp.com/?lang=fra`                                                              |
 
 ## Métriques
 
@@ -60,10 +60,10 @@ Les textes contiennent parfois des fautes (« patisserie », « il est préféra
 
 ## Race précise (tests du 05/12/2026)
 
-| API       | Filtre                                                                                        | Sans clé                                                                                                            | Avec clé                                                                                |
-| --------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| TheCatAPI | `images/search?breed_ids=beng` (id de race : `beng`, `mcoo`, `siam`…, liste via `/v1/breeds`) | ❌ filtre **ignoré** : images aléatoires, GIF compris (`breeds: []` sur l'image renvoyée) ; `/v1/breeds` répond 403 | ✅ filtre documenté, renvoie aussi nom, origine et tempérament (non testé faute de clé) |
-| CATAAS    | `/cat/<tag>`, ex. `/cat/bengal`, `/cat/maine%20coon`                                          | ✅ fonctionne                                                                                                       | —                                                                                       |
+| API       | Filtre                                                                                        | Sans clé                                                                                                            | Avec clé                                                                        |
+| --------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| TheCatAPI | `images/search?breed_ids=beng` (id de race : `beng`, `mcoo`, `siam`…, liste via `/v1/breeds`) | ❌ filtre **ignoré** : images aléatoires, GIF compris (`breeds: []` sur l'image renvoyée) ; `/v1/breeds` répond 403 | ✅ fonctionne : 107 races listées, race confirmée sur 100 % des images filtrées |
+| CATAAS    | `/cat/<tag>`, ex. `/cat/bengal`, `/cat/maine%20coon`                                          | ✅ fonctionne                                                                                                       | —                                                                               |
 
 CATAAS a très peu d'images par race (tags saisis par les utilisateurs, sur environ 2 200 images au total) : bengal 9, siamese 6, maine coon 4, persian 3, ragdoll 3, british shorthair 2, sphynx 1. Ça suffit pour un thème ponctuel, pas pour une race quotidienne sans doublons.
 
@@ -73,15 +73,27 @@ Les GIF sont petits dans les deux API : TheCatAPI `mime_types=gif` mesure 434 ×
 
 ## Recommandation (Claude)
 
-Post visé par Baptiste : **2 images + 2 GIF**, sans anecdote.
-
-1. **Images : TheCatAPI** `mime_types=jpg,png` (filtre non testé) avec une clé gratuite si la race intéresse. Fallback : CATAAS `/cat/cute`, plus rapide et de bonne résolution, mais modération faible.
+1. **Images : TheCatAPI** `mime_types=jpg,png` avec une clé gratuite si la race intéresse. Fallback : CATAAS `/cat/cute`, plus rapide et de bonne résolution, mais modération faible.
 2. **GIF : TheCatAPI** `mime_types=gif` (images modérées). Fallback : CATAAS `/cat/gif`.
 3. ~~MeowFacts~~ : écarté, Baptiste ne veut pas d'anecdotes.
 
-Côté Telegram : un album (`sendMediaGroup`) accepte photos et vidéos, mais pas les GIF (`sendAnimation`). Le post le plus simple : 1 album de 2 photos, puis 2 messages GIF.
+Côté Telegram : un album (`sendMediaGroup`) accepte photos et vidéos, mais pas les GIF (`sendAnimation`). Avec 1 photo et 2 GIF, le post se fait en 3 messages : 1 `sendPhoto` puis 2 `sendAnimation`.
 
 ## Décision de Baptiste
 
-- **API retenue(s)** : _à remplir_
-- **Format** : 2 images + 2 GIF par post, sans anecdote (05/12/2026)
+- **API retenue** : TheCatAPI (05/12/2026)
+- **Format** : **1 photo + 2 GIF** par post, sans anecdote (05/12/2026, remplace « 2 images + 2 GIF »)
+- **Races** (photo uniquement) : Ragdoll (`ragd`), Sacré de Birmanie / Birman (`birm`), British Shorthair (`bsho`), British Longhair (`bslo`), Scottish Fold (`sfol`, « irish fold » n'existe pas, Scottish Fold validé) (05/12/2026)
+  - Le filtre `breed_ids` exige une clé gratuite (`CAT_API_KEY`, présente dans `.env`) : sans clé, il est ignoré.
+  - **Filtre de race sur la photo seulement** ; les 2 GIF sont tirés sans filtre (`mime_types=gif`).
+- **Stock vérifié avec clé** (05/12/2026, `breed_ids=<id>&limit=100`, race confirmée dans `breeds` pour 100 % des images) :
+
+  | Race                       | Photos jpg/png | Largeur moy. | < 500 px | GIF |
+  | -------------------------- | -------------- | ------------ | -------- | --- |
+  | Ragdoll (`ragd`)           | 31             | 1322         | 0        | 0   |
+  | Birman (`birm`)            | 17             | 1372         | 0        | 0   |
+  | British Shorthair (`bsho`) | 20             | 1444         | 0        | 0   |
+  | British Longhair (`bslo`)  | 7              | 1454         | 0        | 0   |
+  | Scottish Fold (`sfol`)     | 46             | 1921         | 0        | 0   |
+
+  Total : 121 photos, toutes en haute définition. À 1 photo par jour, environ 4 mois sans doublon ; il faudra ensuite accepter les répétitions ou ajouter des races. Aucun GIF pour ces races.
